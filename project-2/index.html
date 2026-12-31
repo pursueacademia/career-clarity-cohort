@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Career Quest – Project 2 Exploration</title>
+<meta name="claude:search" content="A gamified review simulator for students in grades 9 to 12 on career exploration: ways to explore careers, career domains, Class 11 and 12 stream choices, step-by-step career pathways, entrance exams, interests and RIASEC fit, and informational interviews. Eight levels on a mountain map mix scenario questions, sorting, ordering, an interest sorter, an interview-question picker and a true-or-false assessment, ending with a learning card. Navy and saffron game style with XP and badges.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FBF8F2,#0F1C28);--ink:light-dark(#14283A,#F1EDE6);--soft:light-dark(#4F5D69,#B5C3CE);--panel:light-dark(#FFFFFF,#18293A);--line:light-dark(#E5DFD3,#2C4157);--navy:#14283A;--navy2:#0D1D2B;--sun:#F2A541;--coral:light-dark(#B8382A,#FF8A73);--good:light-dark(#0E6F4D,#5EDDAE);--goodbg:light-dark(#E2F5EC,#163D31);--badbg:light-dark(#FCE7E2,#47231C);--chip:light-dark(#F2ECE1,#203448)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Inter',Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Montserrat',Arial,sans-serif;line-height:1.1;margin:0;font-weight:800}
+button,input,select,textarea{font:inherit;font-size:16px}
+button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:10px 18px;font-weight:700}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+.btn{background:var(--sun);color:#14283A}
+.ghost{background:transparent;color:inherit;border:2px solid currentColor}
+.muted{color:var(--soft)}
+.sr{position:absolute;left:-9999px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--navy);color:#FBF8F2;position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap;padding-block:8px}
+.logo{font-family:'Montserrat',Arial,sans-serif;font-size:20px;font-weight:800;display:flex;align-items:center;gap:10px;background:none;color:inherit;padding:0}
+.xp{margin-left:auto;display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px}
+.xpbar{width:160px;height:12px;border-radius:8px;background:var(--navy2);overflow:hidden}
+.xpbar i{display:block;height:100%;background:var(--sun);width:0;transition:width .5s}
+</style>
+<header>
+<div class="wrap">
+<button class="logo" id="home" aria-label="Back to quest map">
+<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#F2A541"/><circle cx="17" cy="17" r="9" fill="none" stroke="#14283A" stroke-width="3"/><path d="M17 9 L20 17 L17 25 L14 17Z" fill="#B8382A"/></svg>
+Career Quest · Exploration</button>
+<div class="xp"><span id="xpText">0 XP</span><div class="xpbar" role="progressbar" aria-label="Total XP" id="xpBar" aria-valuemin="0"><i id="xpFill"></i></div></div>
+</div>
+</header>
+
+<style>
+.hero{background:var(--navy);color:#FBF8F2;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center;padding-block:28px 0}
+.hero h1{font-size:clamp(32px,4.6vw,48px);line-height:1.08}
+.hero p{color:#CBD7E1;max-width:60ch}
+.eyb{font-family:'Montserrat',Arial,sans-serif;font-weight:700;color:var(--sun);font-size:14px;margin:0 0 8px}
+.start{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 28px}
+.start input{flex:1 1 180px;border-radius:12px;border:2px solid #34506B;background:var(--navy2);color:#FBF8F2;padding:10px 14px;min-height:44px}
+.start input::placeholder{color:#93A8BA}
+.mapart{align-self:end}
+.mapart svg{display:block;width:100%;height:auto}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.mapart{max-width:520px}}
+</style>
+<section class="hero" id="heroSec">
+<div class="wrap">
+<div>
+<p class="eyb">Project 2 · Career Exploration</p>
+<h1>Eight trails through the world of careers</h1>
+<p>Learn how to explore careers, decode domains and streams, trace real pathways step by step, match entrance exams, find careers that fit your interests and prepare to interview a professional. Finish with your learning card: what you learned and your 2 most important next steps.</p>
+<form class="start" id="startForm">
+<label class="sr" for="nameIn">Your first name</label>
+<input id="nameIn" maxlength="30" placeholder="Your first name" autocomplete="given-name">
+<button class="btn" type="submit" id="startBtn">Start the quest</button>
+</form>
+</div>
+<div class="mapart">
+<svg viewBox="0 0 560 300" role="img" aria-label="Illustrated valley with a winding trail of eight stops leading to signposts and a flag">
+<path d="M0 300 L110 150 L200 220 L290 90 L380 190 L470 70 L560 160 L560 300Z" fill="#0D1D2B"/>
+<path d="M470 70 L446 106 L462 100 L474 112 L486 98 L500 106Z" fill="#FBF8F2" opacity=".9"/>
+<path d="M0 300 L100 240 L210 280 L320 226 L440 270 L560 236 L560 300Z" fill="#22405C"/>
+<path d="M40 286 C110 284 150 262 210 262 S320 262 330 226 S270 180 330 160 S440 150 470 76" fill="none" stroke="#F2A541" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round"/>
+<g id="stops"></g>
+<path d="M470 76 V38 L494 46 L470 54" fill="#B8382A" stroke="#FBF8F2" stroke-width="2"/>
+<g transform="translate(120 196)"><rect x="-2" y="0" width="4" height="40" fill="#FBF8F2"/><path d="M0 4 H30 L38 10 L30 16 H0Z" fill="#F2A541"/><path d="M0 20 H-30 L-38 26 L-30 32 H0Z" fill="#FBF8F2"/></g>
+<circle cx="90" cy="58" r="26" fill="#F2A541" opacity=".95"/>
+</svg>
+</div>
+</div>
+</section>
+
+<style>
+main{padding-block:28px 56px}
+.map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:900px){.map{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.map{grid-template-columns:minmax(0,1fr)}}
+.lv{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:6px;text-align:left;color:var(--ink);font-weight:400}
+.lv:not(:disabled):hover{border-color:var(--sun)}
+.lv:disabled{opacity:.55;cursor:not-allowed}
+.lv .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.num{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-family:'Montserrat',Arial,sans-serif;font-weight:800;font-size:18px;background:var(--navy);color:#FBF8F2;flex:none}
+.lv h3{font-size:19px}
+.lv p{margin:0;color:var(--soft);font-size:14px}
+.stat{font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px;background:var(--chip);text-align:right}
+.stat.done{background:var(--goodbg);color:var(--good)}
+.maphead{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.maphead h2{font-size:28px}
+.linkbtn{background:none;color:var(--soft);text-decoration:underline;padding:0 4px;font-weight:600;font-size:14px}
+.tagline{font-size:13px;font-weight:700;color:var(--soft)}
+</style>
+<main class="wrap" id="app" aria-live="polite"></main>
+
+<style>
+.play{max-width:760px;margin:0 auto}
+.lvhead{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.lvhead h2{font-size:clamp(24px,3.6vw,32px)}
+.prog{display:flex;gap:5px;margin:14px 0 18px}
+.prog i{flex:1;height:8px;border-radius:6px;background:var(--line)}
+.prog i.ok{background:var(--good)}.prog i.no{background:var(--coral)}.prog i.cur{background:var(--sun)}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:20px;padding:22px}
+.q{font-family:'Montserrat',Arial,sans-serif;font-weight:700;font-size:clamp(19px,2.6vw,23px);line-height:1.3;margin:0 0 16px}
+.opts{display:grid;gap:10px}
+.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opt{background:var(--chip);color:var(--ink);text-align:left;font-weight:600;border:2px solid transparent;padding:14px 16px}
+.opts.two .opt{text-align:center;font-family:'Montserrat',Arial,sans-serif;font-size:22px;font-weight:800;min-height:72px}
+.opt:not(:disabled):hover{border-color:var(--sun)}
+.opt.right{background:var(--goodbg);border-color:var(--good)}
+.opt.wrong{background:var(--badbg);border-color:var(--coral)}
+.opt:disabled{cursor:default}
+.fb{margin-top:16px;border-radius:14px;padding:14px 16px;background:var(--chip)}
+.fb b{display:block;margin-bottom:2px}
+.fb.ok b{color:var(--good)}.fb.no b{color:var(--coral)}
+.row{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:16px;flex-wrap:wrap}
+.pill{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;background:var(--sun);color:#14283A;margin-bottom:8px}
+.pre{font-size:13px;font-weight:700;color:var(--soft);margin:0 0 6px}
+@media(max-width:520px){.opts.grid{grid-template-columns:minmax(0,1fr)}}
+.seq{display:grid;gap:10px}
+.slot{border:2px dashed var(--line);border-radius:12px;padding:12px 16px;min-height:52px;display:flex;align-items:center;gap:10px;font-weight:700;background:transparent;color:var(--ink);text-align:left}
+.slot.fill{border-style:solid;background:var(--chip)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.chipb{background:var(--chip);color:var(--ink);border:2px solid transparent;border-radius:999px;padding:8px 14px;font-weight:600;min-height:44px;text-align:left}
+.chipb[aria-pressed=true]{background:var(--navy);color:#FBF8F2;border-color:var(--sun)}
+.chipb.right{background:var(--goodbg);border-color:var(--good);color:var(--ink)}
+.chipb.wrong{background:var(--badbg);border-color:var(--coral);color:var(--ink)}
+.chipb.missed{border-style:dashed;border-color:var(--good)}
+fieldset{border:0;padding:0;margin:0 0 18px}
+legend{font-weight:700;margin-bottom:4px}
+.hint{font-size:14px;color:var(--soft)}
+.field{display:grid;gap:6px;margin-bottom:18px}
+.field input,.field select,.field textarea{border:2px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);padding:10px 12px;min-height:44px}
+.rcard{background:var(--navy);color:#FBF8F2;border-radius:22px;padding:26px}
+.rcard h3{font-size:26px;margin-bottom:4px}
+.rcard dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 22px;margin:18px 0 0}
+.rcard dt{font-size:13px;font-weight:700;color:var(--sun)}
+.rcard dd{margin:2px 0 0;font-size:16px}
+.rcard .wide{grid-column:1/-1}
+@media(max-width:520px){.rcard dl{grid-template-columns:minmax(0,1fr)}}
+.badges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+@media(max-width:620px){.badges{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.badge{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:14px;text-align:center;font-weight:700;font-size:13px}
+.badge svg{display:block;margin:0 auto 6px}
+.badge.off{opacity:.45}
+.big{font-family:'Montserrat',Arial,sans-serif;font-weight:800;font-size:clamp(42px,8vw,68px);color:var(--navy);line-height:1}
+:root[data-theme=dark] .big{color:var(--sun)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .big{color:var(--sun)}}
+.clus{display:grid;gap:12px;margin:10px 0}
+.clus div{border-radius:16px;padding:14px 16px;color:#fff;text-align:left}
+.clus b{font-family:'Montserrat',Arial,sans-serif;font-size:20px;display:block}
+.bars{display:grid;gap:6px;margin:14px 0 0;text-align:left}
+.bars p{margin:0;display:grid;grid-template-columns:9em minmax(0,1fr) 2em;gap:8px;align-items:center;font-size:13px;font-weight:700}
+.bars span{height:10px;border-radius:6px;background:var(--line);overflow:hidden}
+.bars span i{display:block;height:100%}
+.likert{display:flex;gap:8px;flex-wrap:wrap}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+.pop{animation:pop .25s ease-out}
+</style>
+
+<script>
+{
+/* ---------- Content: Project 2 · Career Exploration ---------- */
+const METH=['Informational interview','Job shadowing','Virtual internship','Online career research','Volunteering','Career fair'];
+const L1=[
+{q:'Asha books a 20-minute video call with a dentist and asks what a normal working day looks like. Which exploration method is she using?',opts:METH,a:0,why:'A short, planned conversation with a professional about their work is an informational interview.'},
+{q:'Vikram spends a full day following his aunt, an architect, to the office and to a building site, just watching. Which method is this?',opts:METH,a:1,why:'Observing a professional through their working day is job shadowing.'},
+{q:'Lina completes a four-week online project for a marketing company from home and gets feedback from their team. Which method is this?',opts:METH,a:2,why:'Doing real tasks for an organisation online is a virtual internship.'},
+{q:'Omar reads job descriptions, course details and growth trends for data science on reliable websites. Which method is this?',opts:METH,a:3,why:'Reading trusted sources about a career is online career research, a good first step before the others.'},
+{q:'Priya helps at an animal shelter every weekend to find out whether veterinary work suits her. Which method is this?',opts:METH,a:4,why:'Volunteering lets you test a field in real life before committing to it.'},
+{q:'Raj visits one hall where dozens of colleges and employers have stalls, and collects brochures from each. Which method is this?',opts:METH,a:5,why:'A career fair puts many colleges and employers in one place, so you can compare options quickly.'},
+{q:'What is the best starting point before you explore careers?',opts:['Knowing your interests, strengths and values (like your Holland code from Project 1)','Choosing the career with the highest salary','Copying what your friends choose'],a:0,why:'Knowing yourself first tells you which careers are worth exploring.'},
+{q:'Why is it useful to explore several careers rather than only one?',opts:['You can compare options and avoid surprises later','It wastes time','Colleges only accept students who explored once'],a:0,why:'Comparing a few careers helps you spot the best fit and gives you back-up options.'}
+];
+const L2=[
+{pre:'Which career domain?',q:'An urban planner designs how a city’s roads, parks and housing fit together.',opts:['Architecture and Planning','Law','Hospitality and Tourism','Pure Sciences'],a:0,why:'Urban and town planning sits in Architecture and Planning.'},
+{pre:'Which career domain?',q:'A UX designer shapes how an app looks and feels for the people using it.',opts:['Design and Fine Arts','Defence Forces','Veterinary','Economics'],a:0,why:'User-experience (UX) design is part of Design and Fine Arts.'},
+{pre:'Which career domain?',q:'An occupational therapist helps people relearn daily tasks after an injury or illness.',opts:['Rehabilitation','Mass Communication','Commerce and Finance','Agriculture and Allied Sciences'],a:0,why:'Occupational therapy, physiotherapy and speech therapy are rehabilitation careers.'},
+{pre:'Which career domain?',q:'An agronomist studies soil and crops to help farmers grow more food.',opts:['Agriculture and Allied Sciences','Performing Arts','Law','Business Management'],a:0,why:'Agronomy is a core career in Agriculture and Allied Sciences.'},
+{pre:'Which career domain?',q:'A radiology technician operates X-ray and MRI machines in a hospital.',opts:['Paramedical','Engineering and Technology','Design and Fine Arts','Economics'],a:0,why:'Radiology, lab and operation-theatre technicians are paramedical careers.'},
+{pre:'Which career domain?',q:'A news producer plans stories and shows for a TV channel or digital platform.',opts:['Mass Communication','Pure Sciences','Defence Forces','Veterinary'],a:0,why:'Journalism, broadcasting and digital media sit in Mass Communication.'},
+{pre:'Which career domain?',q:'A diplomat represents India in talks with other countries.',opts:['International Relations','Hospitality and Tourism','Paramedical','Sports and Physical Education'],a:0,why:'Diplomacy and foreign policy are International Relations careers.'},
+{pre:'Which career domain?',q:'A strength and conditioning coach trains a cricket team to stay fit and avoid injury.',opts:['Sports and Physical Education','Law','Computer Applications','Architecture and Planning'],a:0,why:'Coaching and fitness training are part of Sports and Physical Education.'},
+{pre:'Which career domain?',q:'An instructional designer builds online courses that make learning easy.',opts:['Instructional Design','Veterinary','Defence Forces','Agriculture and Allied Sciences'],a:0,why:'Instructional design is a new-age career that blends teaching and technology.'},
+{pre:'Which career domain?',q:'A front-office manager runs guest services at a large hotel.',opts:['Hospitality and Tourism','Pure Sciences','Rehabilitation','Economics'],a:0,why:'Hotel and travel careers sit in Hospitality and Tourism.'}
+];
+const STR=['PCM (Physics, Chemistry, Maths)','PCB (Physics, Chemistry, Biology)','Any stream','Commerce only'];
+const L3=[
+{pre:'Which Class 11–12 subjects?',q:'Engineering through JEE Main',opts:STR,a:0,why:'JEE Main for B.Tech needs Physics, Chemistry and Maths in Class 12.'},
+{pre:'Which Class 11–12 subjects?',q:'MBBS through NEET-UG',opts:STR,a:1,why:'NEET-UG needs Physics, Chemistry and Biology in Class 12.'},
+{pre:'Which Class 11–12 subjects?',q:'Commercial pilot training',opts:STR,a:0,why:'Pilot licence training in India needs Physics and Maths in Class 12.'},
+{pre:'Which Class 11–12 subjects?',q:'Five-year integrated law (BA LLB) through CLAT',opts:STR,a:2,why:'Law is open to students from any stream.'},
+{pre:'Which Class 11–12 subjects?',q:'Chartered Accountancy (CA)',opts:STR,a:2,why:'CA Foundation is open after Class 12 in any stream, though commerce helps.'},
+{pre:'Which Class 11–12 subjects?',q:'Veterinary science (BVSc)',opts:STR,a:1,why:'Veterinary admissions use NEET-UG, so Biology is needed.'},
+{pre:'Which Class 11–12 subjects?',q:'Architecture (B.Arch)',opts:STR,a:0,why:'B.Arch requires Maths, with Physics and Chemistry, in Class 12.'},
+{pre:'Which Class 11–12 subjects?',q:'Hotel management through NCHM JEE',opts:STR,a:2,why:'NCHM JEE is open to students from any stream.'}
+];
+const PATHS=[
+{t:'Becoming a doctor',s:['Choose PCB in Class 11','Qualify NEET-UG','Complete MBBS with a one-year internship','Clear the postgraduate entrance exam','Specialise with an MD or MS'],why:'Biology in school, NEET-UG, MBBS (about five and a half years with internship), then a PG entrance exam and specialisation.'},
+{t:'Becoming an architect',s:['Choose PCM in Class 11','Qualify NATA or JEE Main Paper 2','Complete the five-year B.Arch','Register with the Council of Architecture'],why:'Maths in school, an architecture aptitude test, the five-year B.Arch, then registration to practise.'},
+{t:'Becoming a chartered accountant',s:['Pass Class 12 in any stream','Clear CA Foundation','Clear CA Intermediate','Complete practical training (articleship)','Clear CA Final and join ICAI'],why:'CA is a step-by-step professional path run by the Institute of Chartered Accountants of India (ICAI).'}
+];
+const L5=[
+{pre:'Match the exam',q:'NATA is an entrance test for…',opts:['Architecture','Medicine','Law','Hotel management'],a:0,why:'NATA (National Aptitude Test in Architecture) is run by the Council of Architecture.'},
+{pre:'Match the exam',q:'UCEED is used for admission to…',opts:['B.Des design programmes at IITs','MBBS','Army officer training','CA'],a:0,why:'UCEED is the design entrance exam for B.Des at IITs and some other institutes.'},
+{pre:'Match the exam',q:'The NIFT entrance exam leads to…',opts:['Fashion design and technology','Engineering','Veterinary science','Pilot training'],a:0,why:'NIFT runs design and fashion technology programmes across India.'},
+{pre:'Match the exam',q:'NCHM JEE is the entrance exam for…',opts:['Hotel management','Law','Architecture','Nursing'],a:0,why:'NCHM JEE leads to hospitality and hotel administration programmes.'},
+{pre:'Match the exam',q:'The NDA exam, conducted by UPSC, leads to…',opts:['Officer training in the Army, Navy and Air Force','Medicine','Fashion design','Journalism'],a:0,why:'The National Defence Academy trains future officers of all three services.'},
+{pre:'Match the exam',q:'IPMAT is used for admission to…',opts:['Five-year integrated management programmes at some IIMs','MBBS','B.Arch','Law'],a:0,why:'IPMAT leads to integrated BBA + MBA style programmes at IIM Indore, IIM Rohtak and others.'},
+{pre:'Match the exam',q:'CUET-UG is used for…',opts:['Undergraduate admission to central and many other universities','Only engineering colleges','Only foreign universities','Pilot licences'],a:0,why:'CUET-UG is a common entrance test for many undergraduate programmes across subjects.'},
+{pre:'Big idea',q:'Before preparing for any entrance exam, what should you check first?',opts:['Eligibility: required subjects, marks and age','The colour of the admit card','Which exam your friends are taking'],a:0,why:'Eligibility rules decide whether you can sit the exam at all, so check them on the official website first.'}
+];
+const RT={R:['Realistic','Hands-on doers','#1F7FA3'],I:['Investigative','Thinkers and problem solvers','#3B6FC4'],A:['Artistic','Creators','#22427A'],S:['Social','Helpers','#6A2C70'],E:['Enterprising','Persuaders and leaders','#B8860B'],C:['Conventional','Organisers','#C2561C']};
+const RK=['R','I','A','S','E','C'];
+const RO=RK.map(k=>RT[k][0]);
+const L6=[
+{pre:'Which RIASEC type fits best?',q:'Aircraft maintenance engineer: repairs engines and checks aircraft with tools.',opts:RO,a:0,why:'Practical, hands-on work with machines suits Realistic types.'},
+{pre:'Which RIASEC type fits best?',q:'Research scientist: designs experiments to answer new questions.',opts:RO,a:1,why:'Investigating and solving problems suits Investigative types.'},
+{pre:'Which RIASEC type fits best?',q:'Animator: creates characters and stories for films and games.',opts:RO,a:2,why:'Original, creative work suits Artistic types.'},
+{pre:'Which RIASEC type fits best?',q:'School counsellor: guides students through problems and choices.',opts:RO,a:3,why:'Helping people grow suits Social types.'},
+{pre:'Which RIASEC type fits best?',q:'Start-up founder: pitches ideas to investors and leads a team.',opts:RO,a:4,why:'Leading, persuading and taking risks suits Enterprising types.'},
+{pre:'Which RIASEC type fits best?',q:'Auditor: checks a company’s accounts carefully against the rules.',opts:RO,a:5,why:'Accuracy, data and set procedures suit Conventional types.'}
+];
+const CL={
+H:['Health and Life Sciences','#0E7C66','Doctor, nurse, physiotherapist, veterinarian, biotechnologist'],
+T:['Engineering and Technology','#2A5DA8','Software engineer, data scientist, robotics engineer, ethical hacker'],
+B:['Business and Finance','#A6790A','Chartered accountant, entrepreneur, investment analyst, marketing manager'],
+D:['Creative and Design','#B23A48','Fashion designer, architect, animator, UX designer, filmmaker'],
+P:['People and Society','#6A2C70','Lawyer, journalist, teacher, psychologist, diplomat'],
+O:['Action and Outdoors','#4F7D24','Defence officer, pilot, agronomist, environmental scientist, chef']};
+const CK=Object.keys(CL);
+const INT=[['H','Learning how the human body works and how illness is treated'],['H','Helping patients or animals recover and stay healthy'],['T','Building an app, a website or a robot'],['T','Working out how machines, bridges or systems are designed'],['B','Running a stall or small business and tracking the profit'],['B','Following money, markets and how companies grow'],['D','Designing clothes, logos, buildings or spaces'],['D','Drawing, animating or making videos and films'],['P','Debating rules, rights and what is fair'],['P','Writing stories, reporting news or teaching others'],['O','Serving in the defence forces or flying a plane'],['O','Working with farms, food, nature or the environment']];
+const IQ_OK=['What does a typical day in your job look like?','What did you study to get here?','What do you enjoy most, and what is hardest?','Which skills matter most in your field?','How is your field changing with technology?','What advice would you give a student like me?','Is there anyone else you suggest I talk to?'];
+const IQ_NO=['Can you get me a job?','How much money do you have in the bank?','Can you do my school project for me?','Why did you pick such a boring job?'];
+const L7=[
+{q:'How should you prepare before an informational interview?',opts:['Research the person’s field and write your questions in advance','Turn up and see what happens','Ask them to prepare the questions'],a:0,why:'Preparing shows respect for their time and gets you better answers.'},
+{q:'How long should a first informational interview usually take?',opts:['About 20 to 30 minutes','A whole day','Two minutes'],a:0,why:'Keep it short and focused; you can ask for more time if they offer.'},
+{q:'What should you do after the interview?',opts:['Send a short thank-you message and note what you learned','Forget about it','Ask for a job offer straight away'],a:0,why:'A thank-you builds the relationship, and your notes help you compare careers.'}
+];
+const L8=[
+{t:'WAYS TO EXPLORE',q:'Job shadowing means watching a professional at work to see what the job is really like.',a:1,why:'True. You observe a real working day.'},
+{t:'WAYS TO EXPLORE',q:'Reading about a career online is enough; talking to professionals adds nothing.',a:0,why:'False. People in the job share realities that websites often miss.'},
+{t:'CAREER DOMAINS',q:'Physiotherapy and occupational therapy are rehabilitation careers.',a:1,why:'True. Both help people recover movement and daily skills.'},
+{t:'CAREER DOMAINS',q:'One career domain can include many different job roles.',a:1,why:'True. Mass Communication alone includes journalism, broadcasting, PR and digital media.'},
+{t:'STREAMS AND SUBJECTS',q:'You must study commerce in Class 11–12 to become a chartered accountant.',a:0,why:'False. CA Foundation is open after Class 12 in any stream.'},
+{t:'STREAMS AND SUBJECTS',q:'Law is open to students from science, commerce and humanities.',a:1,why:'True. CLAT is open to any stream.'},
+{t:'CAREER PATHWAYS',q:'A B.Arch degree usually takes five years.',a:1,why:'True. It is a five-year professional degree.'},
+{t:'CAREER PATHWAYS',q:'After MBBS, every doctor is automatically a specialist surgeon.',a:0,why:'False. Specialising needs a postgraduate degree such as MS or MD.'},
+{t:'ENTRANCE EXAMS',q:'NATA is an entrance test for architecture.',a:1,why:'True. It is run by the Council of Architecture.'},
+{t:'ENTRANCE EXAMS',q:'NCHM JEE is the entrance exam for medicine.',a:0,why:'False. It is for hotel management; medicine uses NEET-UG.'},
+{t:'INTERESTS AND FIT',q:'An Investigative person may enjoy research and problem-solving careers.',a:1,why:'True. Investigative types like ideas and figuring things out.'},
+{t:'INTERESTS AND FIT',q:'Your interests should be ignored when choosing a career.',a:0,why:'False. Interests keep you motivated through years of study and work.'},
+{t:'INFORMATIONAL INTERVIEWS',q:'Asking a professional for a job during an informational interview is good practice.',a:0,why:'False. The aim is to learn, not to ask for a job.'},
+{t:'INFORMATIONAL INTERVIEWS',q:'Sending a thank-you message after the interview is a good habit.',a:1,why:'True. It shows respect and keeps the door open.'},
+{t:'BIG PICTURE',q:'It is wise to keep a back-up career option while exploring.',a:1,why:'True. A plan B reduces pressure if plan A changes.'},
+{t:'BIG PICTURE',q:'Career exploration ends once you pick your Class 11 stream.',a:0,why:'False. Exploration continues through college and work.'}
+];
+const CAREERS=['Doctor','Nurse','Physiotherapist','Veterinarian','Biotechnologist','Software engineer','Data scientist','Robotics engineer','Ethical hacker','Chartered accountant','Entrepreneur','Investment analyst','Marketing manager','Fashion designer','Architect','Animator','UX designer','Filmmaker','Lawyer','Journalist','Teacher','Psychologist','Diplomat','Defence officer','Pilot','Agronomist','Environmental scientist','Chef or hotel manager'];
+const STREAMS=['PCM','PCB','PCMB','Commerce with Maths','Commerce without Maths','Humanities','Not sure yet'];
+
+/* ---------- Levels ---------- */
+const LEVELS=[
+{id:1,name:'Scout',title:'Ways to Explore',topic:'Career exploration methods',desc:'Match six stories to six ways of exploring careers.',color:'#6E4E9A',max:80},
+{id:2,name:'Domain Detective',title:'Career Domains',topic:'Domains and job roles',desc:'Place ten real job roles in the right career domain.',color:'#2A5DA8',max:100},
+{id:3,name:'Stream Strategist',title:'Streams & Subjects',topic:'Class 11–12 subject choices',desc:'Which subjects open which careers? Some surprise people.',color:'#A6790A',max:80},
+{id:4,name:'Pathfinder',title:'Career Pathways',topic:'Step-by-step pathways',desc:'Put the steps to doctor, architect and CA in order.',color:'#0E7C66',max:120},
+{id:5,name:'Exam Ace',title:'Entrance Exams',topic:'Exams beyond JEE and NEET',desc:'Match NATA, UCEED, NIFT, NDA, IPMAT and more.',color:'#C2561C',max:80},
+{id:6,name:'Fit Finder',title:'Interests & Fit',topic:'RIASEC and career clusters',desc:'Match careers to Holland types, then sort your interests.',color:'#6A2C70',max:100},
+{id:7,name:'Interviewer',title:'Talk to a Pro',topic:'Informational interviews',desc:'Pick the right questions to ask a professional.',color:'#B23A48',max:100},
+{id:8,name:'Explorer Ace',title:'Final Assessment',topic:'True or false, all topics',desc:'Sixteen true-or-false checks, then your learning card.',color:'#14283A',max:220}
+];
+const MAXXP=LEVELS.reduce((a,l)=>a+l.max,0);
+
+const KEY='career-quest-p2-exploration-v1';
+let S={name:'',xp:{},done:{},card:null,clus:'',all:false};
+try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw))}catch(e){}
+if(S.card&&!S.card.learn)S.card=null;
+let P1=null;
+try{const r=localStorage.getItem('career-quest-p1-essentials-v1');if(r)P1=JSON.parse(r)}catch(e){}
+if(!S.name&&P1&&P1.name)S.name=P1.name;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const total=()=>Object.values(S.xp).reduce((a,b)=>a+b,0);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const earned=l=>(S.xp[l.id]||0)>=Math.ceil(l.max*0.6);
+const unlocked=id=>S.all||id===1||S.done[id-1];
+const showHero=on=>{$('#heroSec').hidden=!on};
+$('#xpBar').setAttribute('aria-valuemax',MAXXP);
+
+function updXP(){const t=total();$('#xpText').textContent=t+' / '+MAXXP+' XP';$('#xpFill').style.width=Math.min(100,t/MAXXP*100)+'%';$('#xpBar').setAttribute('aria-valuenow',t);drawStops()}
+function drawStops(){
+const pts=[[58,285],[140,272],[214,262],[296,250],[322,214],[296,180],[352,158],[430,128]];
+$('#stops').innerHTML=pts.map((p,i)=>{const d=S.done[i+1];return `<circle cx="${p[0]}" cy="${p[1]}" r="12" fill="${d?'#F2A541':'#14283A'}" stroke="#FBF8F2" stroke-width="3"/><text x="${p[0]}" y="${p[1]+5}" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-size="13" font-weight="800" fill="${d?'#14283A':'#FBF8F2'}">${i+1}</text>`}).join('');
+}
+
+function renderMap(){
+showHero(true);
+const allDone=LEVELS.every(l=>S.done[l.id]);
+const p1note='';
+app.innerHTML=`<div class="maphead"><div><h2>${S.name?'Your quest, '+esc(S.name):'The quest map'}</h2><p class="muted" style="margin:4px 0 0">Eight trails through career exploration. Earn 60% of a level’s XP to win its badge.</p>${p1note}</div>
+${allDone?'<button class="btn" id="finBtn">See your results</button>':''}</div>
+<div class="map">${LEVELS.map(l=>{const u=unlocked(l.id),d=S.done[l.id];return `<button class="lv" data-l="${l.id}" ${u?'':'disabled'}>
+<span class="top"><span class="num" style="background:${l.color}">${l.id}</span><span class="stat ${d?'done':''}">${d?(earned(l)?'Badge · ':'Done · ')+(S.xp[l.id]||0)+'/'+l.max:u?l.max+' XP':'Locked'}</span></span>
+<span class="tagline">${l.topic}</span><h3>${l.title}</h3><p>${l.desc}</p></button>`}).join('')}</div>
+<div class="row"><button class="linkbtn" id="allBtn">${S.all?'Facilitator mode on: all levels unlocked':'Facilitator mode: unlock all levels'}</button><button class="linkbtn" id="resetBtn">Reset progress</button></div>
+<div id="confirmBox"></div>`;
+app.querySelectorAll('.lv').forEach(b=>b.onclick=()=>startLevel(+b.dataset.l));
+$('#allBtn').onclick=()=>{S.all=!S.all;save();renderMap()};
+$('#resetBtn').onclick=()=>{$('#confirmBox').innerHTML=`<div class="card" style="margin-top:12px"><p style="margin:0 0 10px">Clear all XP, badges, your interest clusters and learning card on this device?</p><div class="row" style="justify-content:flex-start;margin:0"><button class="btn" id="yesR">Yes, reset</button><button class="ghost" id="noR">Cancel</button></div></div>`;$('#yesR').onclick=()=>{S={name:S.name,xp:{},done:{},card:null,clus:'',all:false};save();updXP();renderMap()};$('#noR').onclick=()=>{$('#confirmBox').innerHTML=''}};
+const f=$('#finBtn');if(f)f.onclick=renderFinal;
+updXP();
+}
+
+function head(l,n,i,marks,label){
+return `<div class="play"><div class="lvhead"><span class="num" style="background:${l.color}">${l.id}</span><div><span class="tagline">Level ${l.id} · ${l.topic}${label?' · '+label:''}</span><h2>${l.title}</h2></div></div>
+<div class="prog" aria-label="Step ${i+1} of ${n}">${Array.from({length:n},(_,k)=>`<i class="${marks[k]||(k===i?'cur':'')}"></i>`).join('')}</div>`;
+}
+const foot=xp=>`<div class="row"><button class="linkbtn" id="quit">Back to map</button><span class="tagline">Level XP: <span id="lx">${xp}</span></span></div></div>`;
+
+function runParts(l,parts,after){
+let k=0,xp=0;
+const next=()=>{if(k>=parts.length){return after?after(xp):finish(l,xp)}const p=parts[k++];p(l,xp,g=>{xp+=g;next()})};
+next();
+}
+
+const mcq=(items,o={})=>(l,base,done)=>{
+let i=0,xp=0,marks=[];
+const step=()=>{
+if(i>=items.length)return done(xp);
+const it=items[i];const opts=o.tf?['False','True']:it.opts;
+const ord=o.tf||o.keep?opts.map((_,k)=>k):shuffle(opts.map((_,k)=>k));
+app.innerHTML=head(l,items.length,i,marks,o.label)+`<div class="card pop">
+${it.t?`<p class="pre">${it.t}</p>`:it.pre?`<p class="pre">${it.pre}</p>`:''}
+<p class="q">${it.q}</p>
+<div class="opts ${o.tf?'two':opts.length>3?'grid':''}">${ord.map(k=>`<button class="opt" data-k="${k}">${opts[k]}</button>`).join('')}</div>
+<div id="fb"></div></div>`+foot(base+xp);
+$('#quit').onclick=renderMap;
+let ans=false;
+app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+if(ans)return;ans=true;const k=+b.dataset.k,ok=k===it.a;
+if(ok)xp+=10;marks[i]=ok?'ok':'no';
+app.querySelectorAll('.opt').forEach(x=>{x.disabled=true;const kk=+x.dataset.k;if(kk===it.a)x.classList.add('right');else if(kk===k)x.classList.add('wrong')});
+$('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'} pop"><b>${ok?'Correct! +10 XP':'Not quite.'}</b>${it.why}</div>
+<div class="row" style="justify-content:flex-end"><button class="btn" id="nx">${i===items.length-1?'Continue':'Next'}</button></div>`;
+$('#lx').textContent=base+xp;$('#nx').focus();
+$('#nx').onclick=()=>{i++;step()};
+});
+};
+step();
+};
+
+const order=(title,steps,pts,why,idx,n)=>(l,base,done)=>{
+let picked=[],tries=0;const pool=shuffle(steps);
+const marks=Array(idx).fill('ok');
+const draw=()=>{
+app.innerHTML=head(l,n,idx,marks,'Put in order')+`<div class="card pop"><p class="pre">Pathway ${idx+1} of ${n}</p><p class="q">${title}</p>
+<p class="hint" style="margin-top:-8px">Tap the steps in order, first to last. Tap a filled slot to undo from there.</p>
+<div class="seq">${steps.map((_,k)=>`<button class="slot ${picked[k]?'fill':''}" data-s="${k}"><span class="num" style="width:32px;height:32px;font-size:14px">${k+1}</span>${picked[k]||'<span class="muted">Empty</span>'}</button>`).join('')}</div>
+<div class="chips" style="margin-top:14px">${pool.filter(s=>!picked.includes(s)).map(s=>`<button class="chipb" data-p="${esc(s)}">${s}</button>`).join('')}</div>
+<div id="fb"></div></div>`+foot(base);
+$('#quit').onclick=renderMap;
+app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{picked.push(b.dataset.p);draw();if(picked.length===steps.length)check()});
+app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const k=+b.dataset.s;if(picked[k]){picked=picked.slice(0,k);draw()}});
+};
+const check=()=>{
+tries++;const ok=picked.every((s,k)=>s===steps[k]);
+if(ok){const g=tries===1?pts:tries===2?Math.round(pts*.6):Math.round(pts*.25);
+$('#fb').innerHTML=`<div class="fb ok pop"><b>Correct! +${g} XP</b>${why}</div><div class="row" style="justify-content:flex-end"><button class="btn" id="nx">Continue</button></div>`;
+$('#lx').textContent=base+g;$('#nx').onclick=()=>done(g);$('#nx').focus();
+}else{$('#fb').innerHTML=`<div class="fb no pop"><b>Not quite.</b>Check the order and try again. Fewer tries earn more XP.</div><div class="row" style="justify-content:flex-end"><button class="btn" id="rt">Try again</button></div>`;$('#rt').onclick=()=>{picked=[];draw()};$('#rt').focus()}
+};
+draw();
+};
+
+/* Interest sorter */
+const sorter=pts=>(l,base,done)=>{
+const sc={};CK.forEach(k=>sc[k]=0);let i=0;const items=shuffle(INT);
+const step=()=>{
+if(i>=items.length){
+const top=CK.slice().sort((a,b)=>sc[b]-sc[a]||CK.indexOf(a)-CK.indexOf(b)).slice(0,2);
+S.clus=top.join('');save();
+app.innerHTML=head(l,1,0,['ok'],'Your career clusters')+`<div class="card pop"><p class="pre">Your top two career clusters</p>
+<div class="clus">${top.map(k=>`<div style="background:${CL[k][1]}"><b>${CL[k][0]}</b>Careers to explore: ${CL[k][2]}</div>`).join('')}</div>
+<div class="bars">${CK.map(k=>`<p><span style="background:none;height:auto">${CL[k][0].split(' ')[0]}</span><span><i style="width:${sc[k]/4*100}%;background:${CL[k][1]}"></i></span>${sc[k]}/4</p>`).join('')}</div>
+<p class="hint">This quick sorter is for reflection, not a test. Use it to choose which careers to explore next and whom to interview.</p>
+<div class="row" style="justify-content:flex-end"><button class="btn" id="nx">Continue · +${pts} XP</button></div></div>`+foot(base+pts);
+$('#quit').onclick=renderMap;$('#nx').onclick=()=>done(pts);$('#nx').focus();return;
+}
+const [k,t]=items[i];
+app.innerHTML=head(l,items.length,i,Array(i).fill('ok'),'Interest sorter')+`<div class="card pop"><p class="pre">How much would you enjoy this?</p><p class="q">${t}</p>
+<div class="likert">${[['Not for me',0],['Maybe',1],['Love it',2]].map(([w,v])=>`<button class="opt" style="flex:1 1 140px;text-align:center" data-v="${v}">${w}</button>`).join('')}</div></div>`+foot(base);
+$('#quit').onclick=renderMap;
+app.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{sc[k]+=+b.dataset.v;i++;step()});
+};
+step();
+};
+
+/* Pick-the-right-ones part */
+const pick=(pts,title,hint,OK,NO,summary)=>(l,base,done)=>{
+const all=shuffle(OK.concat(NO));const sel=new Set();
+app.innerHTML=head(l,1,0,[],'Choose wisely')+`<div class="card pop"><p class="q">${title}</p>
+<p class="hint" style="margin-top:-8px">${hint}</p>
+<div class="chips" id="pk">${all.map((x,k)=>`<button class="chipb" aria-pressed="false" data-k="${k}">${x}</button>`).join('')}</div>
+<div class="row" style="justify-content:flex-end"><button class="btn" id="chk">Check my list</button></div><div id="fb"></div></div>`+foot(base);
+$('#quit').onclick=renderMap;
+app.querySelectorAll('#pk .chipb').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;if(sel.has(k))sel.delete(k);else sel.add(k);b.setAttribute('aria-pressed',String(sel.has(k)))});
+$('#chk').onclick=()=>{
+let good=0,bad=0;
+app.querySelectorAll('#pk .chipb').forEach(b=>{const x=all[+b.dataset.k],isOk=OK.includes(x),on=sel.has(+b.dataset.k);b.disabled=true;b.removeAttribute('aria-pressed');
+if(on&&isOk){good++;b.classList.add('right');b.textContent='✓ '+x}else if(on){bad++;b.classList.add('wrong');b.textContent='✗ '+x}else if(isOk){b.classList.add('missed');b.textContent=x+' (missed)'}});
+const g=Math.max(0,Math.min(pts,(good-bad)*10));
+$('#chk').remove();
+$('#fb').innerHTML=`<div class="fb ${g>=50?'ok':'no'} pop"><b>${good} of ${OK.length} picked${bad?', '+bad+' to avoid':''}. +${g} XP</b>${summary}</div><div class="row" style="justify-content:flex-end"><button class="btn" id="nx">Continue</button></div>`;
+$('#lx').textContent=base+g;$('#nx').onclick=()=>done(g);$('#nx').focus();
+};
+};
+
+function startLevel(id){
+showHero(false);window.scrollTo(0,0);
+const l=LEVELS[id-1];
+const P={
+1:[mcq(L1)],
+2:[mcq(L2)],
+3:[mcq(L3,{keep:true})],
+4:PATHS.map((p,i)=>order(p.t+': put the steps in order.',p.s,40,p.why,i,PATHS.length)),
+5:[mcq(L5)],
+6:[mcq(shuffle(L6),{keep:true,label:'Match the type'}),sorter(40)],
+7:[pick(70,'Plan your interview with a professional','Select every good question to ask, and nothing else. 10 XP for each good pick, minus 10 for each one to avoid.',IQ_OK,IQ_NO,'Good questions ask about the work, the path and advice. Avoid asking for jobs, favours or personal money matters, and stay polite about their choices.'),mcq(L7)],
+8:[mcq(L8,{tf:true,label:'True or false'})]
+}[id];
+if(id===8)runParts(l,P,xp=>cardForm(l,xp));else runParts(l,P);
+}
+
+function finish(l,xp){
+S.xp[l.id]=Math.max(S.xp[l.id]||0,Math.min(xp,l.max));S.done[l.id]=true;save();updXP();
+const won=earned(l),best=S.xp[l.id];
+app.innerHTML=`<div class="play"><div class="card pop" style="text-align:center">
+${badgeSvg(l,won,80)}
+<h2 style="font-size:28px;margin-top:8px">${won?'Badge unlocked: '+l.name:'Level complete'}</h2>
+<p class="big" style="margin:12px 0 4px">${xp}<span style="font-size:22px"> / ${l.max} XP</span></p>
+<p class="muted">${won?'Great work on '+l.topic.toLowerCase()+'.':'You need '+Math.ceil(l.max*.6)+' XP for the badge. Replay the level to try again.'}${best>xp?' Your best score of '+best+' XP is kept.':''}</p>
+<div class="row" style="justify-content:center"><button class="ghost" id="again">Replay level</button>${l.id<8?'<button class="btn" id="nextL">Next level</button>':'<button class="btn" id="fin">See your results</button>'}</div>
+<div class="row" style="justify-content:center;margin-top:6px"><button class="linkbtn" id="map">Back to map</button></div></div></div>`;
+$('#again').onclick=()=>startLevel(l.id);$('#map').onclick=renderMap;
+const n=$('#nextL');if(n)n.onclick=()=>startLevel(l.id+1);
+const f=$('#fin');if(f)f.onclick=renderFinal;
+}
+
+function badgeSvg(l,on,size){
+return `<svg width="${size}" height="${size}" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34" fill="${on?l.color:'#9AA6B0'}"/><circle cx="40" cy="40" r="27" fill="none" stroke="#FBF8F2" stroke-width="2" opacity=".6"/><path d="M40 8 L44 16 H36Z M40 72 L36 64 H44Z" fill="#F2A541"/><text x="40" y="49" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-size="24" font-weight="800" fill="#FBF8F2">${l.id}</text></svg>`;
+}
+
+const CARD_P='Project 2 learning card';
+const TAKE_PH='For example: I didn’t know law is open to every stream';
+const LEARN=['There are many ways to explore a career', 'Career domains include many different jobs', 'My Class 11–12 subjects affect my options', 'Careers have step-by-step pathways', 'Different careers have different entrance exams', 'My interests point to certain career clusters', 'How to talk to a professional about their job'];
+const NEXT=['Talk with my parents about careers I liked', 'Read about one new career each week', 'Ask a family member about their job', 'Watch a “day in the life” video of a career', 'Join a club or activity linked to my interests', 'Note which subjects my favourite careers need', 'Bring one question to the next session'];
+/* Learning card */
+function cardForm(l,tfxp){
+const c=S.card||{};
+const chips=(name,legend,hint,list,max,sel)=>`<fieldset data-f="${name}" data-max="${max}"><legend>${legend}</legend><p class="hint" style="margin:0">${hint}</p><div class="chips">${list.map(x=>`<button type="button" class="chipb" aria-pressed="${(sel||[]).includes(x)}">${x}</button>`).join('')}</div></fieldset>`;
+app.innerHTML=head(l,2,1,['ok'],'Learning card')+`<form class="card pop" id="cf"><p class="pre">Part B · 60 XP</p><p class="q">What I learned · My next 2 steps</p>
+<div class="field"><label for="cn"><b>Name</b></label><input id="cn" maxlength="30" value="${esc(c.name||S.name||'')}"></div>
+<div class="field"><label for="cg"><b>Grade</b></label><select id="cg">${[9,10,11,12].map(g=>`<option ${String(c.grade)===String(g)?'selected':''}>${g}</option>`).join('')}</select></div>
+${chips('lr','Things I learned','Choose up to 5.',LEARN,5,c.learn)}
+<div class="field"><label for="cw"><b>My biggest takeaway, in my own words</b> <span class="hint">(optional)</span></label><textarea id="cw" rows="2" maxlength="160" placeholder="${TAKE_PH}">${esc(c.own||'')}</textarea></div>
+${chips('nx3','My 2 most important next steps','Choose the 2 steps that matter most to you and that you can really do.',NEXT,2,c.next)}
+<p id="err" class="hint" style="color:var(--coral);font-weight:700"></p>
+<div class="row" style="justify-content:flex-end;margin:0"><button class="btn" type="submit">Create my card</button></div></form>`;
+app.querySelectorAll('fieldset').forEach(fs=>{const max=+fs.dataset.max;fs.querySelectorAll('.chipb').forEach(b=>b.onclick=()=>{const on=b.getAttribute('aria-pressed')==='true';if(!on&&fs.querySelectorAll('[aria-pressed=true]').length>=max)return;b.setAttribute('aria-pressed',String(!on))})});
+$('#cf').onsubmit=e=>{e.preventDefault();
+const get=n=>[...app.querySelectorAll(`[data-f=${n}] [aria-pressed=true]`)].map(b=>b.textContent);
+const card={name:$('#cn').value.trim(),grade:$('#cg').value,learn:get('lr'),own:$('#cw').value.trim(),next:get('nx3')};
+if(!card.name){$('#err').textContent='Add your name.';return}
+if(!card.learn.length){$('#err').textContent='Choose at least one thing you learned.';return}
+if(card.next.length!==2){$('#err').textContent='Choose exactly 2 next steps.';return}
+S.card=card;if(!S.name)S.name=card.name;
+S.xp[8]=Math.max(S.xp[8]||0,Math.min(l.max,tfxp+60));S.done[8]=true;save();updXP();
+showCard(l,tfxp);
+};
+}
+function cardHTML(c){return `<div class="rcard pop"><p class="eyb" style="margin:0">Career Clarity Cohort · ${CARD_P}</p><h3>${esc(c.name)}, Grade ${esc(c.grade)}</h3>
+<dl><div class="wide"><dt>What I learned</dt><dd>${c.learn.map(esc).join('<br>')}</dd></div>
+${c.own?`<div class="wide"><dt>My biggest takeaway</dt><dd>${esc(c.own)}</dd></div>`:''}
+<div class="wide"><dt>My next 2 steps</dt><dd>${c.next.map((x,i)=>(i+1)+'. '+esc(x)).join('<br>')}</dd></div></dl></div>`}
+function cardText(c){return `Career Clarity Cohort · ${CARD_P}\n${c.name}, Grade ${c.grade}\nWhat I learned:\n${c.learn.map(x=>'- '+x).join('\n')}${c.own?'\nMy biggest takeaway: '+c.own:''}\nMy next 2 steps:\n${c.next.map((x,i)=>(i+1)+'. '+x).join('\n')}`}
+function showCard(l,tfxp){
+app.innerHTML=`<div class="play">${cardHTML(S.card)}
+<div class="row"><button class="ghost" id="edit">Edit card</button><span><button class="ghost" id="cp">Copy card text</button> <button class="btn" id="fin">See your results</button></span></div>
+<p class="hint" id="cpm" role="status"></p></div>`;
+$('#edit').onclick=()=>cardForm(l,tfxp);
+$('#cp').onclick=()=>copy(cardText(S.card));
+$('#fin').onclick=renderFinal;
+}
+async function copy(t){try{await navigator.clipboard.writeText(t);$('#cpm').textContent='Copied. Paste it into a message to share with your family or teacher.'}catch(e){$('#cpm').textContent='Copy was blocked here. Select the card text and copy it manually.'}}
+
+function renderFinal(){
+showHero(false);window.scrollTo(0,0);
+const t=total(),pct=t/MAXXP,won=LEVELS.filter(earned).length;
+const rank=pct>=.85?['Career Trailblazer','You explored like a pro and are ready for Project 3: Essentials of College Planning.']:pct>=.6?['Career Explorer','A strong exploration. Replay any level without a badge to sharpen it.']:['Career Scout','Good start. Talk through the levels with your family, then replay them.'];
+app.innerHTML=`<div class="play"><div class="card pop" style="text-align:center"><span class="tagline">Project 2 results${S.name?' for '+esc(S.name):''}</span>
+<p class="big" style="margin:10px 0 0">${t}<span style="font-size:22px"> / ${MAXXP} XP</span></p>
+<h2 style="font-size:28px;margin-top:8px">Rank: ${rank[0]}</h2><p class="muted">${rank[1]}</p></div>
+<h3 style="font-size:20px;margin-top:24px">Badges: ${won} of 8</h3>
+<div class="badges">${LEVELS.map(l=>`<div class="badge ${earned(l)?'':'off'}">${badgeSvg(l,earned(l),52)}${l.name}<br><span class="muted" style="font-weight:600">${earned(l)?'Won':'Not yet'} · ${S.xp[l.id]||0}/${l.max}</span></div>`).join('')}</div>
+${S.card?cardHTML(S.card)+'<div class="row"><span></span><button class="ghost" id="cp">Copy card text</button></div><p class="hint" id="cpm" role="status"></p>':''}
+<div class="card" style="margin-top:18px"><h3 style="font-size:20px;margin-bottom:6px">Talk about it as a family</h3><p style="margin:0">Which career surprised you most? Which of your two next steps will you start this week, and how can your family help? Bring your learning card to the Project 3 session.</p></div>
+<div class="row" style="justify-content:center"><button class="btn" id="map">Back to the quest map</button></div></div>`;
+$('#map').onclick=renderMap;const c=$('#cp');if(c)c.onclick=()=>copy(cardText(S.card));
+}
+
+$('#startForm').onsubmit=e=>{e.preventDefault();const n=$('#nameIn').value.trim();if(n){S.name=n;save()}const nx=LEVELS.find(l=>!S.done[l.id]);startLevel(nx?nx.id:1)};
+$('#home').onclick=renderMap;
+$('#nameIn').value=S.name||'';
+if(Object.keys(S.done).length)$('#startBtn').textContent='Continue the quest';
+renderMap();
+}
+</script>
+</body>
+</html>

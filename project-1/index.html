@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Career Quest – Project 1 Essentials</title>
+<meta name="description" content="Project 1, Essentials of Career Planning: eight short levels for students in Grades 9 to 12, with an audio-guided eBook.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FBF8F2,#0F1C28);--ink:light-dark(#14283A,#F1EDE6);--soft:light-dark(#4F5D69,#B5C3CE);--panel:light-dark(#FFFFFF,#18293A);--line:light-dark(#E5DFD3,#2C4157);--navy:#14283A;--navy2:#0D1D2B;--sun:#F2A541;--coral:light-dark(#B8382A,#FF8A73);--good:light-dark(#0E6F4D,#5EDDAE);--goodbg:light-dark(#E2F5EC,#163D31);--badbg:light-dark(#FCE7E2,#47231C);--chip:light-dark(#F2ECE1,#203448)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Inter',Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Montserrat',Arial,sans-serif;line-height:1.1;margin:0;font-weight:800}
+button,input,select,textarea{font:inherit;font-size:16px}
+button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:10px 18px;font-weight:700}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+.btn{background:var(--sun);color:#14283A}
+.ghost{background:transparent;color:inherit;border:2px solid currentColor}
+.muted{color:var(--soft)}
+.sr{position:absolute;left:-9999px}
+.wa{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:12px;font-weight:700;text-decoration:none;color:#FBF8F2;border:2px solid #34506B}
+.wa:hover{border-color:var(--sun)}
+#refBy{display:none!important}
+.refby{display:inline-block;background:var(--sun);color:#14283A;font-weight:700;font-size:14px;border-radius:999px;padding:6px 14px;margin:0 0 12px}
+#su{border:0;padding:0;border-radius:20px;width:min(520px,94vw);max-height:92vh;background:var(--panel);color:var(--ink)}
+#su::backdrop{background:rgba(8,16,24,.6)}
+#suForm{padding:24px;display:grid;gap:12px}
+#suForm h2{font-size:24px}
+#suForm label{font-weight:700;font-size:15px;display:grid;gap:6px}
+#suForm input,#suForm select{border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:10px 12px;min-height:46px;width:100%}
+#suForm input[aria-invalid=true],#suForm select[aria-invalid=true]{border-color:var(--coral)}
+#suForm .chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px}
+#suForm .chk input{width:22px;min-height:22px;height:22px;flex:none;accent-color:#F2A541}
+.suTop{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.x{background:transparent;color:var(--ink);border:2px solid var(--line);border-radius:50%;width:44px;padding:0;font-size:20px}
+.ebk{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;margin-bottom:18px;border-color:var(--sun)}
+.ebk .cover{width:64px;height:84px;border-radius:8px;background:linear-gradient(135deg,#1d3577,#2b4c9b);display:grid;place-items:center;color:#fff;font-weight:800;font-family:'Montserrat',Arial,sans-serif;font-size:13px;text-align:center;padding:4px}
+.ebk a{text-decoration:none}
+@media(max-width:560px){.ebk{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--navy);color:#FBF8F2;position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap;padding-block:8px}
+.logo{font-family:'Montserrat',Arial,sans-serif;font-size:20px;font-weight:800;display:flex;align-items:center;gap:10px;background:none;color:inherit;padding:0}
+.xp{margin-left:auto;display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px}
+.xpbar{width:160px;height:12px;border-radius:8px;background:var(--navy2);overflow:hidden}
+.xpbar i{display:block;height:100%;background:var(--sun);width:0;transition:width .5s}
+</style>
+<header>
+<div class="wrap">
+<button class="logo" id="home" aria-label="Back to quest map">
+<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#F2A541"/><path d="M9 24 L15 12 L19 19 L22 15 L26 24Z" fill="#14283A"/><path d="M15 12 V6 L20 8 L15 10" fill="#B8382A"/></svg>
+Career Quest · Essentials</button>
+<div class="xp"><span id="xpText">0 XP</span><div class="xpbar" role="progressbar" aria-label="Total XP" id="xpBar" aria-valuemin="0"><i id="xpFill"></i></div></div>
+</div>
+</header>
+
+<style>
+.hero{background:var(--navy);color:#FBF8F2;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center;padding-block:28px 0}
+.hero h1{font-size:clamp(32px,4.6vw,48px);line-height:1.08}
+.hero p{color:#CBD7E1;max-width:60ch}
+.eyb{font-family:'Montserrat',Arial,sans-serif;font-weight:700;color:var(--sun);font-size:14px;margin:0 0 8px}
+.start{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 28px}
+.start input{flex:1 1 180px;border-radius:12px;border:2px solid #34506B;background:var(--navy2);color:#FBF8F2;padding:10px 14px;min-height:44px}
+.start input::placeholder{color:#93A8BA}
+.mapart{align-self:end}
+.mapart svg{display:block;width:100%;height:auto}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.mapart{max-width:520px}}
+</style>
+<section class="hero" id="heroSec">
+<div class="wrap">
+<div>
+<p class="eyb">Project 1 · Essentials of Career Planning</p>
+<h1>Eight levels to the summit of career clarity</h1>
+<p>One level for each topic in your guide, from why career planning matters to studying abroad, then the guide’s own true-or-false assessment. Earn XP and badges and finish with your learning card: what you learned and your 2 most important next steps.</p>
+<p id="refBy" class="refby" hidden></p>
+<div class="start">
+<button class="btn" type="button" id="startBtn">Start the project</button>
+<a class="wa" href="https://wa.me/919972140555">Talk to a mentor on WhatsApp</a>
+</div>
+</div>
+<div class="mapart">
+<svg viewBox="0 0 560 300" role="img" aria-label="Illustrated mountain trail with eight stops leading to a flag on the summit">
+<path d="M0 300 L150 120 L230 200 L330 40 L440 170 L500 110 L560 170 L560 300Z" fill="#0D1D2B"/>
+<path d="M330 40 L300 88 L318 82 L332 96 L346 80 L362 88Z" fill="#FBF8F2" opacity=".9"/>
+<path d="M0 300 L90 230 L180 270 L280 210 L400 260 L560 220 L560 300Z" fill="#22405C"/>
+<path d="M40 286 C120 280 140 252 200 250 S300 244 300 204 S250 156 300 134 S350 92 332 46" fill="none" stroke="#F2A541" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round"/>
+<g id="stops"></g>
+<path d="M332 46 V10 L356 18 L332 26" fill="#B8382A" stroke="#FBF8F2" stroke-width="2"/>
+<circle cx="470" cy="60" r="26" fill="#F2A541" opacity=".95"/>
+</svg>
+</div>
+</div>
+</section>
+
+<style>
+main{padding-block:28px 56px}
+.map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:900px){.map{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.map{grid-template-columns:minmax(0,1fr)}}
+.lvx{border-color:var(--sun)}
+.lv img.cv{height:60px;width:auto;border-radius:5px;box-shadow:0 3px 8px rgba(0,0,0,.25)}
+.lvlinks a{color:var(--ink);text-underline-offset:3px}
+.lvlinks{display:flex;gap:12px;flex-wrap:wrap;margin-top:auto;padding-top:6px;font-weight:700;font-size:14px}
+@media(min-width:1101px){.map{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.lv{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:6px;text-align:left;color:var(--ink);font-weight:400}
+.lv:not(:disabled):hover{border-color:var(--sun)}
+.lv:disabled{opacity:.55;cursor:not-allowed}
+.lv .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.num{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-family:'Montserrat',Arial,sans-serif;font-weight:800;font-size:18px;background:var(--navy);color:#FBF8F2;flex:none}
+.lv h3{font-size:19px}
+.lv p{margin:0;color:var(--soft);font-size:14px}
+.stat{font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px;background:var(--chip);text-align:right}
+.stat.done{background:var(--goodbg);color:var(--good)}
+.maphead{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.maphead h2{font-size:28px}
+.linkbtn{background:none;color:var(--soft);text-decoration:underline;padding:0 4px;font-weight:600;font-size:14px}
+.tagline{font-size:13px;font-weight:700;color:var(--soft)}
+</style>
+<main class="wrap" id="app" aria-live="polite"></main>
+
+<dialog id="su" aria-labelledby="suTitle">
+<form id="suForm" novalidate>
+<div class="suTop"><div><p class="eyb">Project 1 · Free</p><h2 id="suTitle">Start the project</h2><p class="muted" style="margin:6px 0 0">Tell us 4 things and Project 1 opens: the audio-guided eBook and all 8 levels.</p></div><button type="button" class="x" id="suClose" aria-label="Close">×</button></div>
+<label for="suName">Parent's name<input id="suName" autocomplete="name" required></label>
+<label for="suPhone">WhatsApp number<span style="display:flex;gap:8px"><select id="suCc" aria-label="Country code" style="flex:none;width:122px"><option value="91">India +91</option><option value="971">UAE +971</option><option value="966">Saudi Arabia +966</option><option value="974">Qatar +974</option><option value="968">Oman +968</option><option value="965">Kuwait +965</option><option value="973">Bahrain +973</option><option value="1">USA/Canada +1</option><option value="44">UK +44</option><option value="65">Singapore +65</option><option value="61">Australia +61</option></select><input id="suPhone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="WhatsApp number" required style="flex:1;min-width:0"></span></label>
+<label for="suEmail">Email<input id="suEmail" type="email" autocomplete="email" required></label>
+<label for="suGrade">Student's grade<select id="suGrade" required><option value="">Choose a grade</option><option>Grade 9</option><option>Grade 10</option><option>Grade 11</option><option>Grade 12</option></select></label>
+<label class="chk" for="suOk"><input type="checkbox" id="suOk" required><span>I agree that Supernotes can contact me on WhatsApp and email about my child's career planning, as set out in the <a href="https://empower.supernotes.info/privacy-policy/">Privacy Policy</a>.<span id="suPart"></span></span></label>
+<p id="suErr" class="hint" role="alert" style="color:var(--coral);font-weight:700;margin:0"></p>
+<p class="hint" style="margin:0">📦 Printed notebook ships within India. Outside India, enjoy the eBook, guides and resources in our community.</p>
+<button class="btn" type="submit" id="suGo">Start Project 1</button>
+</form>
+</dialog>
+
+<!-- Netlify reads this form when the site is deployed, so sign-ups appear under Forms. Visitors never see it. -->
+<form name="project-1-signup" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+<input name="name"><input name="phone"><input name="email" type="email"><input name="grade"><input name="partner"><input name="consent"><input name="bot-field">
+<input type="hidden" name="subject" value="New Project 1 sign-up">
+</form>
+<form name="supernotes-claim" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+<input name="name"><input name="address"><input name="city"><input name="state"><input name="pincode"><input name="phone"><input name="email" type="email"><input name="grade"><input name="partner"><input name="xp"><input name="bot-field">
+<input type="hidden" name="subject" value="New Supernotes delivery request">
+</form>
+<form name="project-1-complete" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+<input name="name"><input name="phone"><input name="email" type="email"><input name="grade"><input name="partner"><input name="xp"><input name="bot-field">
+<input type="hidden" name="subject" value="Project 1 completed">
+</form>
+<!-- One form per partner, so each partner's email alert covers only their own referrals. Name it partner-CODE and add CODE to PARTNERS below. -->
+<form name="partner-mudhanur" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+<input name="name"><input name="event"><input name="phone"><input name="email" type="email"><input name="grade"><input name="bot-field">
+<input type="hidden" name="subject" value="New referral">
+</form>
+
+<style>
+.play{max-width:760px;margin:0 auto}
+.lvhead{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.lvhead h2{font-size:clamp(24px,3.6vw,32px)}
+.prog{display:flex;gap:5px;margin:14px 0 18px}
+.prog i{flex:1;height:8px;border-radius:6px;background:var(--line)}
+.prog i.ok{background:var(--good)}.prog i.no{background:var(--coral)}.prog i.cur{background:var(--sun)}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:20px;padding:22px}
+.q{font-family:'Montserrat',Arial,sans-serif;font-weight:700;font-size:clamp(19px,2.6vw,23px);line-height:1.3;margin:0 0 16px}
+.opts{display:grid;gap:10px}
+.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opt{background:var(--chip);color:var(--ink);text-align:left;font-weight:600;border:2px solid transparent;padding:14px 16px}
+.opts.two .opt{text-align:center;font-family:'Montserrat',Arial,sans-serif;font-size:22px;font-weight:800;min-height:72px}
+.opt:not(:disabled):hover{border-color:var(--sun)}
+.opt.right{background:var(--goodbg);border-color:var(--good)}
+.opt.wrong{background:var(--badbg);border-color:var(--coral)}
+.opt:disabled{cursor:default}
+.fb{margin-top:16px;border-radius:14px;padding:14px 16px;background:var(--chip)}
+.fb b{display:block;margin-bottom:2px}
+.fb.ok b{color:var(--good)}.fb.no b{color:var(--coral)}
+.row{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:16px;flex-wrap:wrap}
+.coach{display:flex;gap:14px;align-items:flex-start;margin-top:14px;padding:16px 18px;border-radius:16px;background:light-dark(#FFF3DC,#33301F);color:var(--ink)}
+.coach svg{flex:none}
+.coach b{font-family:'Montserrat',Arial,sans-serif;font-size:16px}
+.coach p{margin:2px 0 0;font-size:15.5px;line-height:1.55}
+details.coach{display:block;padding:0}
+details.coach summary{display:flex;gap:14px;align-items:center;padding:12px 18px;min-height:60px;cursor:pointer;list-style:none;border-radius:16px}
+details.coach summary::-webkit-details-marker{display:none}
+details.coach summary::after{content:'';flex:none;width:10px;height:10px;margin:-5px 4px 0 auto;border:solid currentColor;border-width:0 3px 3px 0;transform:rotate(45deg)}
+details.coach[open] summary::after{transform:rotate(-135deg);margin-top:5px}
+details.coach summary:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+details.coach summary b{display:block}
+details.coach small{display:block;font-size:14px;color:var(--soft)}
+details.coach p{padding:0 18px 16px;margin:0}
+.opt.tried{opacity:.5;border-style:dashed;border-color:var(--line)}
+.pill{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;background:var(--sun);color:#14283A;margin-bottom:8px}
+.pre{font-size:13px;font-weight:700;color:var(--soft);margin:0 0 6px}
+@media(max-width:520px){.opts.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<style>
+.seq{display:grid;gap:10px}
+.slot{border:2px dashed var(--line);border-radius:12px;padding:12px 16px;min-height:52px;display:flex;align-items:center;gap:10px;font-weight:700;background:transparent;color:var(--ink);text-align:left}
+.slot.fill{border-style:solid;background:var(--chip)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.chipb{background:var(--chip);color:var(--ink);border:2px solid transparent;border-radius:999px;padding:8px 14px;font-weight:600;min-height:44px}
+.chipb[aria-pressed=true]{background:var(--navy);color:#FBF8F2;border-color:var(--sun)}
+.chipb.right{background:var(--goodbg);border-color:var(--good);color:var(--ink)}
+.chipb.wrong{background:var(--badbg);border-color:var(--coral);color:var(--ink)}
+.chipb.missed{border-style:dashed;border-color:var(--good)}
+fieldset{border:0;padding:0;margin:0 0 18px}
+legend{font-weight:700;margin-bottom:4px}
+.hint{font-size:14px;color:var(--soft)}
+.field{display:grid;gap:6px;margin-bottom:18px}
+.field input,.field select,.field textarea{border:2px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);padding:10px 12px;min-height:44px}
+.rcard{background:var(--navy);color:#FBF8F2;border-radius:22px;padding:26px}
+.rcard h3{font-size:26px;margin-bottom:4px}
+.rcard dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 22px;margin:18px 0 0}
+.rcard dt{font-size:13px;font-weight:700;color:var(--sun)}
+.rcard dd{margin:2px 0 0;font-size:16px}
+.rcard .wide{grid-column:1/-1}
+@media(max-width:520px){.rcard dl{grid-template-columns:minmax(0,1fr)}}
+.badges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+@media(max-width:620px){.badges{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.badge{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:14px;text-align:center;font-weight:700;font-size:13px}
+.badge svg{display:block;margin:0 auto 6px}
+.badge.off{opacity:.45}
+.big{font-family:'Montserrat',Arial,sans-serif;font-weight:800;font-size:clamp(42px,8vw,68px);color:var(--navy);line-height:1}
+:root[data-theme=dark] .big{color:var(--sun)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .big{color:var(--sun)}}
+.code{display:flex;gap:10px;justify-content:center;margin:10px 0}
+.code span{width:64px;height:64px;border-radius:14px;display:grid;place-items:center;font-family:'Montserrat',Arial,sans-serif;font-weight:800;font-size:34px;color:#fff}
+.likert{display:flex;gap:8px;flex-wrap:wrap}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+.pop{animation:pop .25s ease-out}
+</style>
+
+<script>
+{
+/* ---------- Content from the Project 1 guide ---------- */
+const L1=[
+{q:"Before choosing her subjects, Riya makes a list: what she is good at, what she enjoys and what she finds hard. How does this list help her?",opts:["She gets to know herself better", "She finds out what her friends will choose", "She can stop studying for her exams"],a:0,why:"Benefit 1: Know yourself. Career planning starts with you: your strengths, skills, personality and interests. When you know these, choosing subjects gets easier."},
+{q:"Aman loves biology and likes helping people. After making his career plan, he says, “Health care is the kind of work that suits me.” What has planning given him?",opts:["A clear idea of the work that suits him", "A promise of a job in a big hospital", "A reason to stop learning new things"],a:0,why:"Benefit 2: Vocational identity. “Vocation” means the work you choose to do. When you know what you like, what you are good at and what matters to you, you can say, “This work suits me.”"},
+{q:"Zara wants to be a fashion designer. Her family is about to pay for a costly course. They look at her plan and see that it won’t help her become one. How did the plan help?",opts:["It showed them the right direction and saved money", "It made the costly course free for Zara", "It showed that Zara should not study further"],a:0,why:"Benefit 3: Direction. When you know where you want to go, you can say no to things that don’t take you there. Planning early can save time and money."},
+{q:"Kabir wants to make mobile apps. His plan shows that he needs to learn coding first. How did the plan help him?",opts:["It showed him what he still needs to learn", "It told him to give up his dream", "It showed him that he is ready for the job today"],a:0,why:"Benefit 4: Find the gaps. A gap is something missing between where you are now and where you want to be. When you see it early, you have time to learn that skill or take that course."},
+{q:"Meera did not get into the course she wanted. She felt sad. Then she looked at her plan and found another way to reach her goal. How did the plan help her?",opts:["It helped her keep going", "It made sure nothing could ever go wrong", "It showed her that planning is a waste of time"],a:0,why:"Benefit 5: Motivation and guidance. Things don’t always go the way we want. A plan reminds you of your goal and helps you find the next step."},
+{q:"Ravi is not sure what he is good at. Which tool asks him simple questions and then shows his strengths and interests?",opts:["Psychometric assessment: questions about you, with no pass or fail", "Virtual internship: trying real work online", "Admission checklist: a list of papers for college"],a:0,why:"Tool 1: Psychometric assessment. It is a long name for a simple idea. You answer questions about yourself, and the report shows your strengths and what you enjoy."},
+{q:"Neel wants to see what a real job is like before he chooses a career. What should he try?",opts:["Virtual internship: trying real work online", "Psychometric assessment: questions about you", "English test: checking your reading and speaking"],a:0,why:"Tool 2: Virtual internship. You do small tasks from a real job, often online from home, and learn from people who do that work every day."},
+{q:"How do most people build a career they enjoy?",opts:["They think about what they want and take small steps", "They wait for good luck", "They choose whatever their friends choose"],a:0,why:"That is career planning. Good careers don’t usually happen by chance. Think about what you want, make a plan and take one small step at a time. You can start now, in Grade 9 or 10."}
+];
+const MAJ=['Science','Technology','Engineering','Mathematics','Liberal education'];
+const L2=[
+{pre:'Sort the study major',q:'3D printing, computer programming, data analytics, game development, IoT and machine learning.',opts:MAJ,a:1,why:'These are part of STEM programs in the Technology category.'},
+{pre:'Sort the study major',q:'Robotics, electrical, civil and mechanical engineering, and electronics.',opts:MAJ,a:2,why:'These are part of STEM programs in the Engineering category.'},
+{pre:'Sort the study major',q:'Algebra, calculus and geometry, used to solve problems in science, technology and engineering.',opts:MAJ,a:3,why:'This is the Mathematics category of STEM.'},
+{pre:'Sort the study major',q:'Programs that let you study your main subject without giving up the other subjects you love.',opts:MAJ,a:4,why:'Liberal arts colleges offer interdisciplinary programs like this.'},
+{pre:'Sort the study major',q:'Uses technology, engineering and maths to study how nature and the world work.',opts:MAJ,a:0,why:'This describes STEM programs in the Science category.'},
+{pre:'Match the exam',q:'NEET (National Eligibility cum Entrance Test) is the entrance exam for…',opts:['Medicine','Engineering','Law','MBA'],a:0,why:'NEET is the entrance exam for medicine.'},
+{pre:'Match the exam',q:'JEE Main (Joint Entrance Examination) is the entrance exam for…',opts:['Law','Engineering','Liberal arts','Medicine'],a:1,why:'JEE Main is the entrance exam for engineering.'},
+{pre:'Match the exam',q:'CLAT and AILET are entrance exams for…',opts:['MBA','Study abroad','Law','Medicine'],a:2,why:'CLAT, AILET, AP LAWCET and TS LAWCET are law entrance exams.'},
+{pre:'Match the exam',q:'CAT, XAT, SNAP and NMAT are entrance exams for…',opts:['Engineering','MBA','Liberal arts','Medicine'],a:1,why:'These are MBA entrance exams.'},
+{pre:'New-age careers',q:'Which of these is listed in the guide as a new-age career?',opts:['Ethical hacking','Typewriter repair','Telegraph operator'],a:0,why:'New-age careers in the guide: ethical hacking, environmental science, international relations, fashion technology, data mining and instructional design.'},
+{pre:'Big idea',q:'What does occupational exploration involve?',opts:['Researching majors, the jobs they lead to and how those fit your goals','Choosing a college ranking list','Memorising exam dates'],a:0,why:'It is a key step in drafting a career road map: majors, job opportunities and fit with your goals.'}
+];
+const PIL=['Academics','Leadership initiatives','Internships','Community services','Extracurricular activities'];
+const WEF=['Foundational literacy','Competency','Character quality'];
+const L3=[
+{pre:'Which holistic-profile pillar?',q:'Scoring well in your Class 10 board exams.',opts:PIL,a:0,why:'Marks and grades show your academics.'},
+{pre:'Which holistic-profile pillar?',q:'Captaining the school debate team.',opts:PIL,a:1,why:'Leading a team is a leadership initiative.'},
+{pre:'Which holistic-profile pillar?',q:'Spending four weeks at a design studio, learning on the job.',opts:PIL,a:2,why:'Learning in a real workplace is an internship.'},
+{pre:'Which holistic-profile pillar?',q:'Teaching younger children in your neighbourhood every weekend.',opts:PIL,a:3,why:'Serving your community without pay is community service.'},
+{pre:'Which holistic-profile pillar?',q:'Playing the tabla in the school band.',opts:PIL,a:4,why:'Music, sports and clubs are extracurricular activities.'},
+{pre:'Which holistic-profile pillar?',q:'Starting an eco-club in your school and recruiting members.',opts:PIL,a:1,why:'Starting and leading something new is a leadership initiative.'},
+{pre:'Which group of the 16 skills?',q:'Financial literacy',opts:WEF,a:0,why:'Financial literacy is one of the six foundational literacies.'},
+{pre:'Which group of the 16 skills?',q:'Critical thinking',opts:WEF,a:1,why:'Critical thinking is one of the four competencies.'},
+{pre:'Which group of the 16 skills?',q:'Adaptability',opts:WEF,a:2,why:'Adaptability is one of the six character qualities.'},
+{pre:'Which group of the 16 skills?',q:'ICT literacy',opts:WEF,a:0,why:'ICT (information and communication technology) literacy is a foundational literacy.'},
+{pre:'Which group of the 16 skills?',q:'Collaboration',opts:WEF,a:1,why:'Collaboration is one of the four competencies.'},
+{pre:'Which group of the 16 skills?',q:'Initiative',opts:WEF,a:2,why:'Initiative is one of the six character qualities.'}
+];
+const RT={R:['Realistic','Hands-on doers who like practical work with tools, machines, plants or animals, often outdoors.','#1F7FA3'],I:['Investigative','Problem solvers and thinkers who like ideas, searching for facts and figuring things out.','#3B6FC4'],A:['Artistic','Creators who like acting, music, art and design, and work without a fixed set of rules.','#22427A'],S:['Social','Helpers who like working with people to help them learn and grow: teaching and advising.','#6A2C70'],E:['Enterprising','Persuaders who like starting projects, leading people, making decisions and taking risks.','#B8860B'],C:['Conventional','Organisers who like set procedures, routines, structure, data and details.','#C2561C']};
+const RK=['R','I','A','S','E','C'];
+const RO=RK.map(k=>RT[k][0]);
+const L4=[
+{pre:'Who’s who?',q:'Arjun loves repairing bikes and working outdoors with tools.',opts:RO,a:0,why:'Practical, hands-on work with tools is Realistic.'},
+{pre:'Who’s who?',q:'Sana spends hours figuring out why her science experiment failed.',opts:RO,a:1,why:'Searching for facts and solving problems is Investigative.'},
+{pre:'Who’s who?',q:'Tara writes songs and designs posters her own way, without rules.',opts:RO,a:2,why:'Creative work without set rules is Artistic.'},
+{pre:'Who’s who?',q:'Rohan enjoys tutoring classmates and giving them advice.',opts:RO,a:3,why:'Helping people learn and grow is Social.'},
+{pre:'Who’s who?',q:'Isha starts a card business and persuades local shops to stock her cards.',opts:RO,a:4,why:'Starting projects and persuading people is Enterprising.'},
+{pre:'Who’s who?',q:'Dev loves organising data in spreadsheets and following clear procedures.',opts:RO,a:5,why:'Structure, order and data are Conventional.'}
+];
+const SELF=[['R','I enjoy fixing or building things with my hands.'],['I','I like solving puzzles and finding out how things work.'],['A','I enjoy drawing, music, acting or creative writing.'],['S','I like helping friends with their problems or studies.'],['E','I enjoy leading a group and convincing people of my ideas.'],['C','I like keeping my things and notes neat and organised.'],['R','I would enjoy working outdoors, with plants, animals or machines.'],['I','I enjoy science experiments and reading about discoveries.'],['A','I prefer work where I can be original, without strict rules.'],['S','I would enjoy teaching or caring for others.'],['E','I would like to start my own business or project one day.'],['C','I like clear instructions, routines and working with details.']];
+const REV=['Mechanisation, steam and water power','Mass production and electricity','Electronics, IT systems and automation','Cyber-physical systems'];
+const L5=[
+{q:'Which industrial revolution brought electronics, IT systems and automation?',opts:['1st','2nd','3rd','4th'],a:2,why:'The 3rd revolution brought electronics, IT systems and automation.'},
+{q:'Industry 4.0 means today’s smart, connected factories. What is driving this change?',opts:['Data, connectivity, analytics, human–machine interaction and robotics','Steam engines and water wheels','Assembly lines powered by electricity'],a:0,why:'McKinsey, cited in the guide, names data and connectivity, analytics, human–machine interaction and better robotics.'},
+{q:'Which of these technologies is driving change in Industry 4.0?',opts:['Artificial intelligence and machine learning','Handwritten ledgers','Coal-powered trains'],a:0,why:'AI and machine learning are among the nine drivers, with IoT, big data, robotics, 3D printing and more.'},
+{q:'Which new-age career is closely linked to big data and computing power?',opts:['Data mining','Typewriting','Lift operating'],a:0,why:'Data mining grew from advances in computing power and big data.'}
+];
+const L6=[
+{q:'What is liberal arts education?',opts:['An interdisciplinary approach drawing on literature, history, philosophy, maths, science and the arts','A course only for future artists','A short vocational diploma in one subject'],a:0,why:'It draws from many academic areas and builds skills you can apply to any field.'},
+{q:'Which skills does a liberal arts education mainly build?',opts:['Critical thinking, communication and problem-solving','Only memorisation','Only physical fitness'],a:0,why:'Its focus is critical thinking, communication and problem-solving for any profession.'},
+{q:'Which of these appears in the guide’s list of high-paying jobs with a liberal arts degree?',opts:['Technical writer','Commercial pilot','Heart surgeon'],a:0,why:'The list includes technical writer, HR specialist, graphic designer, mediator, translator, teacher, PR specialist, event planner, counsellor and fundraiser.'},
+{q:'Which of these is listed as a top college for liberal arts in India?',opts:['Ashoka University','AIIMS Delhi','IIT Bombay'],a:0,why:'The guide lists Ashoka, Azim Premji, Auro, FLAME, Christ, Jindal School of Liberal Arts and Humanities, and Shiv Nadar.'},
+{q:'Which entrance exam is used for liberal arts admissions?',opts:['FLAME Entrance Aptitude Test (FEAT)','NEET','JEE Main'],a:0,why:'Liberal arts exams include FEAT, Azim Premji University NET, CUET, SNUSAT and SET.'}
+];
+const PACK_OK=['Marks cards','Experience certificate (if needed)','IELTS / TOEFL scores','Statement of Purpose (SOP)','Letters of Recommendation (LORs)','Official academic transcripts','Resume / CV'];
+const PACK_NO=['Your social media follower count','A list of favourite films','Gym membership card','Your school bus pass'];
+const L7=[
+{q:'Which two English proficiency tests are most widely accepted by universities abroad?',opts:['IELTS and TOEFL','NEET and JEE','CAT and XAT'],a:0,why:'Many universities need a minimum level of English; IELTS and TOEFL are the most common tests.'},
+{q:'In an IES Abroad survey, how many students who had studied abroad found their first job within six months of graduating?',opts:['67%','17%','97%'],a:0,why:'67% of study abroad alumni found their first job within six months, so studying abroad can make you more employable.'},
+{q:'Which is a benefit of studying abroad listed in the guide?',opts:['A global perspective on other cultures and people','Never needing English','No admission documents needed'],a:0,why:'Other benefits: diverse courses, employability, an experience of a lifetime and quality education.'}
+];
+const L8=[
+{g:1,t:'IMPORTANCE OF CAREER PLANNING',q:'A career plan helps students stay motivated by giving them clear goals.',a:1,why:'True. Knowing where you want to go keeps you focused and motivated.'},
+{g:1,t:'IMPORTANCE OF CAREER PLANNING',q:'Career planning is only useful after completing college.',a:0,why:'False. Planning early gives direction and can save money in the long term.'},
+{g:1,t:'IMPORTANCE OF CAREER PLANNING',q:'Understanding one’s strengths and weaknesses is part of career planning.',a:1,why:'True. Knowing yourself is the first step of career planning.'},
+{g:1,t:'INTRODUCTION TO OCCUPATIONAL EXPLORATION',q:'Occupational exploration helps students learn about different career options.',a:1,why:'True. It means researching majors, jobs and how they fit your goals.'},
+{g:1,t:'INTRODUCTION TO OCCUPATIONAL EXPLORATION',q:'Exploring careers is unnecessary if you already like one subject.',a:0,why:'False. One subject can lead to many careers; exploring helps you find the right fit.'},
+{g:1,t:'INTRODUCTION TO OCCUPATIONAL EXPLORATION',q:'Career exploration can include internships, projects, or talking to professionals.',a:1,why:'True. Virtual internships, projects and conversations with professionals are great ways to explore.'},
+{t:'HOLISTIC PROFILE',q:'In a holistic review, colleges look only at test scores and marks (GPA).',a:0,why:'False. They also look at extracurriculars, non-cognitive traits and personal experiences.'},
+{t:'HOLISTIC PROFILE',q:'Leadership initiatives, internships and community services are part of a holistic profile.',a:1,why:'True. Along with academics and extracurricular activities.'},
+{t:'FUTURE SKILLS',q:'Creativity and collaboration are 21st-century competencies.',a:1,why:'True. The four competencies are critical thinking, creativity, communication and collaboration.'},
+{t:'FUTURE SKILLS',q:'Curiosity and persistence are foundational literacies.',a:0,why:'False. They are character qualities.'},
+{t:'PERSONALITY TYPES',q:'The RIASEC personality types were identified by psychologist John Holland.',a:1,why:'True. They are also called the Holland codes.'},
+{t:'PERSONALITY TYPES',q:'People with Conventional interests prefer work without rules or structure.',a:0,why:'False. Conventional types like set procedures, routines, structure and order.'},
+{t:'4TH INDUSTRIAL REVOLUTION',q:'Cyber-physical systems mark the 4th Industrial Revolution.',a:1,why:'True. The 1st was steam, the 2nd mass production, the 3rd IT and automation.'},
+{t:'4TH INDUSTRIAL REVOLUTION',q:'Mass production and electricity marked the 1st Industrial Revolution.',a:0,why:'False. That was the 2nd. The 1st was mechanisation, steam and water power.'},
+{t:'LIBERAL ARTS EDUCATION',q:'Liberal arts education builds skills that can be applied to any field or profession.',a:1,why:'True. Critical thinking, communication and problem-solving travel to any career.'},
+{t:'LIBERAL ARTS EDUCATION',q:'A liberal arts degree leads only to teaching jobs.',a:0,why:'False. It can lead to technical writing, HR, design, PR, translation, event planning and more.'},
+{t:'STUDY ABROAD',q:'IELTS and TOEFL are commonly accepted English proficiency tests.',a:1,why:'True. Many universities abroad need a minimum English score.'},
+{t:'STUDY ABROAD',q:'A Statement of Purpose (SOP) is not needed when applying abroad.',a:0,why:'False. The SOP is part of the admission checklist, with LORs, transcripts and a resume.'}
+];
+const DOMAINS=['Agriculture and Allied Sciences','Architecture and Planning','Arts, Humanities and Social Sciences','Business Management','Commerce and Finance','Computer Applications','Design and Fine Arts','Defence Forces','Economics','Engineering and Technology','Hospitality and Tourism','Law','Liberal Studies','Mass Communication','Medical and Surgery','Paramedical','Performing Arts','Pure Sciences','Rehabilitation','Sports and Physical Education','Veterinary','Vocational Subjects','Ethical Hacking','Environmental Science','International Relations','Fashion Technology','Data Mining','Instructional Design'];
+const SKILLS16=['Literacy','Numeracy','Scientific literacy','ICT literacy','Financial literacy','Cultural and civic literacy','Critical thinking','Creativity','Communication','Collaboration','Curiosity','Initiative','Persistence','Adaptability','Leadership','Social and cultural awareness'];
+
+/* ---------- Coach's hints: one per question, in the same order as the questions above ---------- */
+const HINTS={
+L1:[
+"Look at what is on Riya’s list: what she is good at, what she enjoys, what she finds hard. Is any of it about her friends or her exams? Every line is about one person. Before we choose a path, it helps to ask, “Who am I?” Which answer matches that?",
+"Read what Aman says: “the kind of work that suits me”. He doesn’t have a job yet, and he still has a lot to learn. But he now knows what he likes, what matters to him and where he may fit. Which answer says the same thing in other words?",
+"Think of a family trip. If you know where you are going, you don’t buy a ticket to the wrong city. Zara’s family knew her goal, so they could see that this course was the wrong ticket. What did the plan give them: a free course, a reason to stop, or the way to go?",
+"Imagine packing your school bag and checking the timetable. You notice one book is missing, so you go and get it. You don’t skip school because of it. Kabir’s plan did the same for his dream. One thing is missing: coding. Which answer says that?",
+"Think of a cricket team that loses one match. A good coach says, “The series is not over. Here is what we do next.” Meera’s plan was like that coach. Something did go wrong, but she did not stop. Which answer tells us what the plan did for her?",
+"Ravi wants to learn about himself, not about an office or a college form. Read the few words after each tool’s name, because they tell you what it does. One tool lets you try work, and one is a list of papers. Which one asks questions about you?",
+"If you want to know how a mango tastes, you don’t only read about it. You take a bite. Neel wants a small taste of real work before he decides. One tool tells him about himself and one checks his English. Which one lets him try the work?",
+"Think of someone you admire: a teacher, a cricketer or a shop owner. Did it all happen in one lucky day? Did they only copy a friend? Most of them had a goal and worked towards it bit by bit. You also saw this with Riya, Zara and Kabir. Which answer fits?"
+],
+L2:[
+'STEM is short for Science, Technology, Engineering and Mathematics. Look at the examples: programming, games, data and smart devices. All of them are about using computers and digital tools. Which of the four STEM words fits computers best?',
+'People in this field design and build things: robots, bridges, engines and electrical circuits. Look at the words civil, mechanical and electrical. You have probably heard them just before the name of one famous college degree. Which major is it?',
+'Algebra, calculus and geometry are all chapters from one school subject, the one with numbers, shapes and formulas. Scientists and engineers use it every day to solve problems. Which subject’s textbook would you open to find these chapters?',
+'Imagine studying psychology as your main subject and still taking music and economics. “Interdisciplinary” simply means mixing different subjects. The other four options each focus on one STEM area. Which option is about a broad mix of subjects?',
+'Think of a biology student who uses computer tools, lab machines and maths to study the human body. The main goal is still to understand nature and how the world works. Technology, engineering and maths are the helpers here. Which subject are they helping?',
+'Look at the full form: National Eligibility cum Entrance Test. Students who take it usually study Physics, Chemistry and Biology in Class 11 and 12. Biology is the clue. Students who want to become doctors or dentists write this exam. Which field is that?',
+'Students who take JEE usually study Physics, Chemistry and Maths in Class 11 and 12. The exam leads to colleges like the NITs, and it is the first step towards the IITs. Think about what most students go to an IIT or NIT to study.',
+'Look at the letter L in these names. CLAT stands for Common Law Admission Test, and AILET is the exam for National Law University, Delhi. People who take these exams may become lawyers, judges or legal advisers. Which field do they study?',
+'These exams are usually taken after finishing a college degree, not after Class 12. CAT is the exam for the IIMs, the Indian Institutes of Management. Students then learn to run companies, manage teams and handle money. Which degree teaches that?',
+'A new-age career is one that has grown because of new technology and new needs. Two of these jobs belong to old machines that we hardly use today. The third protects computers and bank accounts by finding weak spots before criminals do. Which one is growing now?',
+'“Occupation” means a job, and “exploration” means looking around before you decide. So this is about finding out what you can study, what jobs it can lead to, and whether that suits you. Rankings and exam dates come later. Which option covers all of this?'
+],
+L3:[
+'A holistic profile is the full picture of you, and it has five parts called pillars. This one is about exams, marks and what you study in class. It is usually the first thing on a report card. Which pillar covers your studies?',
+'A captain does more than take part. A captain guides the team, makes decisions and takes responsibility when things go wrong. If Captain is the important word here, ask what quality it shows. Which pillar is about guiding others?',
+'Look at the words “learning on the job”. This student is spending time in a real workplace, watching how professionals work and helping with small tasks. It is a short trial of working life before a full-time job. What do we call that?',
+'This student gives time every weekend to help children nearby and does not ask for money. It is about giving back to the people around you. Other examples are tree planting or helping at an old-age home. Which pillar is about serving others?',
+'“Extra” means outside, and “curricular” means part of your school studies. Music, sports, dance, drama and art clubs are things you do besides your subjects. Here the student is a member of the band, playing for joy and skill. Which pillar fits?',
+'An eco-club helps the environment, so it can look like service. But look at the action words: starting and recruiting. This student had an idea, took the first step and brought others together. Which pillar is about taking charge and leading people?',
+'The World Economic Forum (WEF) lists 16 skills in three groups. Foundational literacies are the basics you use in daily life, like reading, numbers and handling money. Competencies help you solve hard problems. Character qualities are about your nature. Look for the clue in the name of this skill.',
+'Critical thinking means asking “Is this true? How do we know?” before you decide. It is not a basic like reading, and it is not part of your nature like being curious. It is one of the 4 Cs you use to solve hard problems, with creativity, communication and collaboration. Which group is that?',
+'Adaptability means adjusting when things change, such as moving to a new school and making new friends. It is less about a subject you learn and more about how you behave as a person. Which group describes a person’s nature and attitude?',
+'ICT stands for Information and Communication Technology. It means being able to use computers, phones and the internet well and safely. Today this is a basic skill for daily life, like reading and numbers. The word “literacy” is also a strong clue.',
+'Collaboration means working well with others, as you do in a group project. It is one of the 4 Cs: critical thinking, creativity, communication and collaboration. These four help you handle difficult tasks. Which group is about skills for solving problems and working with others?',
+'Initiative means starting something without being told, like cleaning up the classroom because you noticed it was messy. Nobody teaches it as a school subject. It shows what kind of person you are. Which group is about your nature and attitude?'
+],
+L4:{
+Arjun:'Look at what Arjun enjoys: tools, bikes and being outdoors. He likes real, practical work that he can do with his hands. Mechanics, farmers and pilots often share this interest. Which type sounds closest to “real” things?',
+Sana:'Sana doesn’t give up when something fails. She wants to know why. She looks for clues and tests ideas, much like a detective or a scientist. Which type’s name reminds you of a detective’s work?',
+Tara:'Tara makes new things, songs and posters, and she likes doing them in her own style. She doesn’t enjoy fixed rules. Singers, designers and writers often share this interest. Which type is about creating?',
+Rohan:'Rohan’s joy comes from people. He likes to teach, listen and give advice so that others can do better. Teachers, nurses and counsellors often share this interest. Which type is about caring for and helping others?',
+Isha:'Isha helps nobody with homework here and follows no fixed routine. She starts something new, takes a risk and convinces shopkeepers to say yes. Business owners and sales leaders often share this interest. An “enterprise” is another word for a business.',
+Dev:'Dev likes neat data, clear steps and everything in its place. Accountants, bank officers and office managers often share this interest. “Convention” means the usual, agreed way of doing things. Which type likes order and set methods?'
+},
+SELF:'There is no right or wrong answer here, so there is nothing to work out. Think about what you really enjoy, not what others expect from you. Remember a normal week at school or at home. If you are unsure, choose “A little”. A parent can share what they have noticed, but the choice is yours.',
+ORDER:'Think about what people used in each period. First came steam engines and water wheels. Then electricity arrived, and factories could make thousands of the same item. Next came computers and automatic machines. Today, smart machines are connected to the internet and to each other.',
+L5:[
+'Go step by step. The 1st revolution used steam, and the 2nd used electricity to make goods in large numbers. After that came computers, from around the 1970s. The 4th, happening now, is about smart, connected machines. So where do electronics and IT belong?',
+'Industry 4.0 is about today’s smart factories, where machines share information and robots work beside people. Steam and water wheels belong to the 1st revolution, and electric assembly lines belong to the 2nd. Which option sounds like something happening now?',
+'A driver of change is a new technology that is changing the way people work. Think of phone apps that suggest videos, translate languages or answer your questions. They learn from data. Handwritten ledgers and coal trains belong to the past. Which option powers these apps?',
+'Big data means huge amounts of information, such as every online order made in India in a day. Someone has to dig through it with powerful computers to find useful patterns. Miners dig for gold in the same way. Which career has digging in its name?'
+],
+L6:[
+'Don’t be misled by the word “arts”. It does not mean only drawing or painting. In liberal arts, a student can study history, science, maths and literature together before going deeper into one. “Interdisciplinary” means across many subjects. Which option shows that mix?',
+'In liberal arts classes, students read different views, discuss them, write about them and look for answers together. Think about which abilities grow when you do that every day. They are useful in any job, not only in exams or sports.',
+'Liberal arts students become good at reading, writing and explaining things clearly. One of these jobs is about explaining technology in simple words, such as writing a user guide. The other two need special training: flying school or a medical degree. Which one fits?',
+'Think about what each college is known for. The IITs are known mainly for engineering, and AIIMS is known for medicine. The remaining one is a private university in Haryana where students can combine subjects like economics, history and computer science.',
+'You have already met two of these exams in Level 2. NEET is for medicine and JEE Main is for engineering. The remaining one is an aptitude test held by a university in Pune that is known for liberal education. That leaves one choice.'
+],
+PACK:'A university abroad wants to know three things. How have you done in your studies? Can you manage in English? Who are you, and who can speak for you? For each item, ask “Does this answer one of those questions?” There are 7 to find. A work certificate counts too, if you have one.',
+L7:[
+'You need a test that checks how well you read, write, speak and understand English. NEET, JEE, CAT and XAT are entrance exams for courses in India. In the names of the right pair, the E and L stand for English Language. Which pair is that?',
+'This number shows that studying abroad helped many students find work quickly. It is more than half of them, about 2 out of every 3. But it is not almost everyone, because no path can promise a job to all. Which number is close to 2 out of 3?',
+'Imagine sharing a classroom with students from ten countries. You would hear new ideas, taste new food and learn how other people live. Now check the other two options. Most universities abroad still ask for English and for documents. Which option is a real benefit?'
+],
+L8:[
+'Think of a match. It is easier to keep running when you can see the goalpost. In the same way, a student who knows why they are studying finds it easier to continue on a hard day. Does having a clear goal help a person stay motivated?',
+'Think about when the big choices come. Students choose a stream after Class 10 and a course after Class 12. If planning started only after college, those choices would already be over. Notice the word “only” in the sentence. Is that fair?',
+'Remember Riya in Level 1, who listed her strengths, skills and interests before choosing her subjects. Knowing what you do well, and what you find hard, helps you choose a path that suits you. Is this a part of planning a career?',
+'“Occupational” is about jobs, and “exploration” is about discovering. Most of us know only a few careers, like doctor, engineer or teacher, but there are hundreds more. Does looking around help a student learn about these options?',
+'Suppose you like Biology. You could become a doctor, a nutritionist, a wildlife researcher or a lab scientist. These are very different lives, and all start from one subject. If one subject opens so many doors, is it really unnecessary to explore?',
+'You can read about a career, but you can also try it or ask someone who does it. An internship, a small project or a chat with a neighbour who is a nurse can teach you a lot. Would you count these as ways to explore?',
+'“Holistic” means looking at the whole person. Remember the five pillars from Level 3: academics, leadership, internships, community service and activities. GPA is just an average of your marks. Notice the word “only”. Do marks alone show the whole person?',
+'Think back to Level 3, where you sorted activities into five pillars. Captaining a team, learning at a design studio and teaching children in the neighbourhood each had a place. Were those places part of the holistic profile?',
+'Remember the 4 Cs that help us solve hard problems: critical thinking, creativity, communication and collaboration. The guide calls this group of skills “competencies”. Check whether both skills in the sentence are among the 4 Cs.',
+'Foundational literacies are basics like reading, numbers, science, money and using computers. Curiosity means wanting to know more, and persistence means not giving up. Are these basic subjects you learn, or do they describe what a person is like?',
+'RIASEC stands for Realistic, Investigative, Artistic, Social, Enterprising and Conventional. These six types are also called the “Holland codes”. Many ideas are named after the person who came up with them. Does that match the name in the sentence?',
+'Remember Dev from Level 4. He loves organising data in spreadsheets and following clear steps, and his type is Conventional. Tara, who writes songs in her own way, is the one who prefers fewer rules. Does the sentence sound like Dev or like Tara?',
+'“Cyber” is about computers and the internet, and “physical” is about real things like machines. Put together, they mean smart machines that are connected, such as a robot that shares data with a factory. Does that belong to today’s 4th revolution?',
+'Put them in order. The 1st revolution began with steam engines and water power. Electricity and factories making goods in large numbers came later, about a hundred years after that. So does the sentence match the 1st one, or the next one?',
+'Liberal arts helps students think clearly, write and speak well, and solve problems. Imagine a manager, a doctor, a designer or a journalist. Would these skills be useful to each of them? If yes, the skills travel across careers.',
+'In Level 6 you saw a technical writer on the list of jobs for liberal arts students. Others include HR, design, public relations and event planning. Teaching is one good choice among them. Notice the word “only”. Is teaching the single option?',
+'Remember the first quick question in Level 7. Universities abroad teach in English, so many ask for a test that shows you can read, write, listen and speak it. Are IELTS and TOEFL that kind of test, or are they entrance exams for a course?',
+'A Statement of Purpose is a short essay in your own words: who you are, why you chose this course and what you hope to do. Marks can’t tell a university these things. Think back to the file you packed in Level 7. Was the SOP in it?'
+]};
+[[L1,HINTS.L1],[L2,HINTS.L2],[L3,HINTS.L3],[L5,HINTS.L5],[L6,HINTS.L6],[L7,HINTS.L7],[L8,HINTS.L8]].forEach(([L,H])=>L.forEach((it,i)=>{it.h=H[i]}));
+L4.forEach(it=>{it.h=HINTS.L4[it.q.split(' ')[0]]});
+/* Closed until the student asks for it */
+const coach=(t,open)=>`<details class="coach"${open?' open':''}><summary><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="#F2A541"/><path d="M18 7a8 8 0 0 0-4.6 14.5c.9.7 1.3 1.4 1.3 2.5h6.6c0-1.1.4-1.8 1.3-2.5A8 8 0 0 0 18 7Z" fill="#14283A"/><path d="M15 26h6M16 29h4" stroke="#14283A" stroke-width="2" stroke-linecap="round"/></svg><span><b>Need a hint?</b><small>Try it yourself first, then tap to see the coach’s hint.</small></span></summary><p>${t}</p></details>`;
+/* One open question at the end of each level, for the student and parent or teacher */
+const TALK=[
+'Which of the five benefits would help you most right now, and why? Parents: how did you choose your own career?',
+'Which major or career here had you never heard of before? What would you like to find out about it?',
+'Which of the five pillars is your strongest today? Which one would you like to grow this year?',
+'Does your Holland code sound like you? Ask a parent or friend which type they would have picked for you.',
+'Which job in your family or town has changed because of technology? What might it look like in ten years?',
+'If you could study any three subjects together, which would you choose, and what could they lead to?',
+'What would excite you about studying in another country? What would worry you or your family?',
+'Which statement surprised you the most? Which topic would you like to talk about again?'
+];
+
+/* ---------- Levels ---------- */
+const LEVELS=[
+{id:1,name:'Planner',title:'Why Plan?',topic:'Importance of career planning',desc:'Match real stories to the five benefits and two planning tools.',color:'#6E4E9A',max:80},
+{id:2,name:'Explorer',title:'Majors & Exams',topic:'Occupational exploration',desc:'Sort study majors, match entrance exams and spot new-age careers.',color:'#2A5DA8',max:110},
+{id:3,name:'Profile Builder',title:'Holistic Profile',topic:'Holistic profile & 16 skills',desc:'Sort activities into the five pillars and skills into WEF groups.',color:'#A6790A',max:120},
+{id:4,name:'Code Cracker',title:'RIASEC',topic:'Personality types',desc:'Spot six types in action, then find your own Holland code.',color:'#6A2C70',max:100},
+{id:5,name:'Futurist',title:'Industry 4.0',topic:'4th Industrial Revolution',desc:'Put the four revolutions in order and name the drivers of change.',color:'#C2561C',max:80},
+{id:6,name:'Liberal Thinker',title:'Liberal Arts',topic:'Liberal arts education',desc:'What it is, the skills it builds, jobs, colleges and exams.',color:'#4F7D24',max:50},
+{id:7,name:'Globetrotter',title:'Study Abroad',topic:'Essentials of study abroad',desc:'Pack your admission file, then answer three quick questions.',color:'#B23A48',max:100},
+{id:8,name:'Assessment Ace',title:'Guide Assessment',topic:'True or false, all topics',desc:'The guide’s true-or-false assessment, then your learning card.',color:'#14283A',max:240}
+];
+const MAXXP=LEVELS.reduce((a,l)=>a+l.max,0);
+
+const KEY='career-quest-p1-essentials-v1';
+let S={name:'',xp:{},done:{},card:null,code:'',all:false};
+try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw))}catch(e){}
+if(S.card&&!S.card.learn)S.card=null;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const total=()=>Object.values(S.xp).reduce((a,b)=>a+b,0);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const earned=l=>!!S.done[l.id];
+const unlocked=id=>S.all||id===1||S.done[id-1];
+const showHero=on=>{$('#heroSec').hidden=!on};
+$('#xpBar').setAttribute('aria-valuemax',MAXXP);
+
+function updXP(){const t=total();$('#xpText').textContent=t+' / '+MAXXP+' XP';$('#xpFill').style.width=Math.min(100,t/MAXXP*100)+'%';$('#xpBar').setAttribute('aria-valuenow',t);drawStops()}
+function drawStops(){
+const pts=[[58,282],[150,262],[220,250],[290,222],[292,182],[278,150],[312,124],[330,82]];
+$('#stops').innerHTML=pts.map((p,i)=>{const d=S.done[i+1];return `<circle cx="${p[0]}" cy="${p[1]}" r="12" fill="${d?'#F2A541':'#14283A'}" stroke="#FBF8F2" stroke-width="3"/><text x="${p[0]}" y="${p[1]+5}" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-size="13" font-weight="800" fill="${d?'#14283A':'#FBF8F2'}">${i+1}</text>`}).join('');
+}
+
+function renderMap(){
+showHero(true);
+const allDone=LEVELS.every(l=>S.done[l.id]);
+app.innerHTML=`<div class="maphead"><div><h2>Your quest map</h2><p class="muted" style="margin:4px 0 0">One level per topic in your Project 1 guide. Finish a level to win its badge. There are no wrong marks here, and every question has a coach’s hint if you need one.</p></div>
+${allDone?`<button class="btn" id="finBtn">${S.claim?'See your results':'Claim your Supernotes'}</button>`:''}</div>
+<div class="map"><button class="lv lvx" id="ebBlk" type="button">
+<span class="top"><img class="cv" src="ebook-cover.jpg" alt="" width="42" height="60"><span class="stat">Start here</span></span>
+<span class="tagline">Audio-guided eBook</span><h3>Start with the eBook</h3><p>A simple, narrated guide to all 7 topics, about 15 minutes. Your head start for Level 1.</p></button>${LEVELS.map(l=>{const u=unlocked(l.id),d=S.done[l.id];return `<button class="lv" data-l="${l.id}" ${u?'':'disabled'}>
+<span class="top"><span class="num" style="background:${l.color}">${l.id}</span><span class="stat ${d?'done':''}">${d?(earned(l)?'Badge · ':'Done · ')+(S.xp[l.id]||0)+'/'+l.max:u?l.max+' XP':'Locked'}</span></span>
+<span class="tagline">${l.topic}</span><h3>${l.title}</h3><p>${l.desc}</p></button>`}).join('')}<div class="lv lvx">
+<span class="top"><span class="num" style="background:#25D366">💬</span><span class="stat">Anytime</span></span>
+<span class="tagline">Need guidance?</span><h3>Talk to a mentor</h3><p>Get help on WhatsApp, or join the free monthly cohort for Projects 2 to 4.</p>
+<span class="lvlinks"><a href="https://wa.me/919972140555">WhatsApp a mentor</a><a href="https://nas.com/termsupernotes/">Join the cohort</a></span></div></div>
+<p class="hint" style="margin:14px 0 0">📦 Finish Project 1 to get your complimentary Supernotes. The printed notebook ships within India. Outside India? The eBook, guides and resources are yours in our community.</p>
+<div class="row"><button class="linkbtn" id="allBtn">${S.all?'Facilitator mode on: all levels unlocked':'Facilitator mode: unlock all levels'}</button><button class="linkbtn" id="resetBtn">Reset progress</button></div>
+<div id="confirmBox"></div>`;
+app.querySelectorAll('.lv[data-l]').forEach(b=>b.onclick=()=>startLevel(+b.dataset.l));
+const openEb=()=>{const a=document.createElement('a');a.href='https://simplebooklet.com/project1essentials';a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()};
+$('#ebBlk').onclick=()=>{if(!S.lead){openSignup(()=>{renderMap();openEb()});return}openEb()};
+$('#allBtn').onclick=()=>{S.all=!S.all;save();renderMap()};
+$('#resetBtn').onclick=()=>{$('#confirmBox').innerHTML=`<div class="card" style="margin-top:12px"><p style="margin:0 0 10px">Clear all XP, badges, your Holland code and learning card on this device?</p><div class="row" style="justify-content:flex-start;margin:0"><button class="btn" id="yesR">Yes, reset</button><button class="ghost" id="noR">Cancel</button></div></div>`;$('#yesR').onclick=()=>{S={name:S.name,xp:{},done:{},card:null,code:'',all:false};save();updXP();renderMap()};$('#noR').onclick=()=>{$('#confirmBox').innerHTML=''}};
+const f=$('#finBtn');if(f)f.onclick=renderFinal;
+updXP();
+}
+
+function head(l,n,i,marks,label){
+return `<div class="play"><div class="lvhead"><span class="num" style="background:${l.color}">${l.id}</span><div><span class="tagline">Level ${l.id} · ${l.topic}${label?' · '+label:''}</span><h2>${l.title}</h2></div></div>
+<div class="prog" aria-label="Step ${i+1} of ${n}">${Array.from({length:n},(_,k)=>`<i class="${marks[k]||(k===i?'cur':'')}"></i>`).join('')}</div>`;
+}
+const foot=xp=>`<div class="row"><button class="linkbtn" id="quit">Back to map</button><span class="tagline">Level XP: <span id="lx">${xp}</span></span></div></div>`;
+
+/* Run a level as a chain of parts; each part calls done(gained) */
+function runParts(l,parts,after){
+let k=0,xp=0;
+const next=()=>{if(k>=parts.length){return after?after(xp):finish(l,xp)}const p=parts[k++];p(l,xp,g=>{xp+=g;next()})};
+next();
+}
+
+/* Multiple choice / true-false part */
+const mcq=(items,o={})=>(l,base,done)=>{
+let i=0,xp=0,marks=[];
+const step=()=>{
+if(i>=items.length)return done(xp);
+const it=items[i];const opts=o.tf?['False','True']:it.opts;
+const order=o.tf||o.keep?opts.map((_,k)=>k):shuffle(opts.map((_,k)=>k));
+app.innerHTML=head(l,items.length,i,marks,o.label)+`<div class="card pop">
+${it.g?'<span class="pill">From your guide’s assessment</span>':''}
+${it.t?`<p class="pre">${it.t}</p>`:it.pre?`<p class="pre">${it.pre}</p>`:''}
+<p class="q">${it.q}</p>
+<div class="opts ${o.tf?'two':opts.length>3?'grid':''}">${order.map(k=>`<button class="opt" data-k="${k}">${opts[k]}</button>`).join('')}</div>
+<div id="fb" role="status"></div></div>`+coach(it.h)+foot(base+xp);
+$('#quit').onclick=renderMap;
+let ans=false;
+app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+if(ans)return;const k=+b.dataset.k,ok=k===it.a;
+/* No wrong marks: with three or more options, set this one aside and let the student think again */
+if(!ok&&!o.tf){b.disabled=true;b.classList.add('tried');
+$('#fb').innerHTML='<div class="fb pop"><b>Good try. Let’s think again.</b>Choose another answer. If you are stuck, open the hint below.</div>';return}
+ans=true;xp+=10;marks[i]='ok';
+app.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.k===it.a)x.classList.add('right')});
+$('#fb').innerHTML=`<div class="fb ok pop"><b>${ok?'That’s it! +10 XP':'Good to talk about. +10 XP'}</b>${it.why}</div>
+<div class="row" style="justify-content:flex-end"><button class="btn" id="nx">${i===items.length-1?'Continue':'Next'}</button></div>`;
+$('#lx').textContent=base+xp;$('#nx').focus();
+$('#nx').onclick=()=>{i++;step()};
+});
+};
+step();
+};
+
+/* Ordering part */
+const order=(title,steps,pts,why)=>(l,base,done)=>{
+let picked=[],drawn=false;const pool=shuffle(steps);
+const draw=()=>{
+const hintOpen=drawn&&$('details.coach').open;drawn=true;
+app.innerHTML=head(l,1,0,[],'Put in order')+`<div class="card pop"><p class="q">${title}</p>
+<p class="hint" style="margin-top:-8px">Tap the items in order, first to last. Tap a filled slot to undo from there.</p>
+<div class="seq">${steps.map((_,k)=>`<button class="slot ${picked[k]?'fill':''}" data-s="${k}"><span class="num" style="width:32px;height:32px;font-size:14px">${k+1}</span>${picked[k]||'<span class="muted">Empty</span>'}</button>`).join('')}</div>
+<div class="chips" style="margin-top:14px">${pool.filter(s=>!picked.includes(s)).map(s=>`<button class="chipb" data-p="${esc(s)}">${s}</button>`).join('')}</div>
+<div id="fb" role="status"></div></div>`+coach(HINTS.ORDER,hintOpen)+foot(base);
+$('#quit').onclick=renderMap;
+app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{picked.push(b.dataset.p);draw();if(picked.length===steps.length)check()});
+app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const k=+b.dataset.s;if(picked[k]){picked=picked.slice(0,k);draw()}});
+};
+const check=()=>{
+const ok=picked.every((s,k)=>s===steps[k]);
+if(ok){const g=pts;
+$('#fb').innerHTML=`<div class="fb ok pop"><b>That’s the order! +${g} XP</b>${why}</div><div class="row" style="justify-content:flex-end"><button class="btn" id="nx">Continue</button></div>`;
+$('#lx').textContent=base+g;$('#nx').onclick=()=>done(g);$('#nx').focus();
+}else{let n=0;while(picked[n]===steps[n])n++;
+$('#fb').innerHTML=`<div class="fb pop"><b>${n?'Good start. The first '+(n===1?'one is':n+' are')+' in place.':'Good try. Let’s think again.'}</b>Move the others around. If you are stuck, open the hint below.</div><div class="row" style="justify-content:flex-end"><button class="btn" id="rt">Keep going</button></div>`;$('#rt').onclick=()=>{picked=picked.slice(0,n);draw()};$('#rt').focus()}
+};
+draw();
+};
+
+/* RIASEC self-check part */
+const selfCheck=pts=>(l,base,done)=>{
+const sc={R:0,I:0,A:0,S:0,E:0,C:0};let i=0;const items=shuffle(SELF);
+const step=()=>{
+if(i>=items.length){
+const top=RK.slice().sort((a,b)=>sc[b]-sc[a]||RK.indexOf(a)-RK.indexOf(b)).slice(0,2);
+S.code=top.join('');save();
+app.innerHTML=head(l,1,0,['ok'],'Your Holland code')+`<div class="card pop" style="text-align:center"><p class="pre">Your top two RIASEC types</p>
+<div class="code">${top.map(k=>`<span style="background:${RT[k][2]}">${k}</span>`).join('')}</div>
+${top.map(k=>`<p style="text-align:left"><b>${RT[k][0]}:</b> ${RT[k][1]}</p>`).join('')}
+<p class="hint" style="text-align:left">This quick check is for reflection only. A full psychometric assessment gives a more reliable picture. Compare it with what your parent or teacher guessed.</p>
+<div class="row" style="justify-content:flex-end"><button class="btn" id="nx">Continue · +${pts} XP</button></div></div>`+foot(base+pts);
+$('#quit').onclick=renderMap;$('#nx').onclick=()=>done(pts);$('#nx').focus();return;
+}
+const [k,t]=items[i];
+app.innerHTML=head(l,items.length,i,Array(i).fill('ok'),'Self-check')+`<div class="card pop"><p class="pre">How much does this sound like you?</p><p class="q">${t}</p>
+<div class="likert">${[['Not me',0],['A little',1],['Very me',2]].map(([w,v])=>`<button class="opt" style="flex:1 1 140px;text-align:center" data-v="${v}">${w}</button>`).join('')}</div></div>`+coach(HINTS.SELF)+foot(base);
+$('#quit').onclick=renderMap;
+app.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{sc[k]+=+b.dataset.v;i++;step()});
+};
+step();
+};
+
+/* Study-abroad packing part */
+const pack=pts=>(l,base,done)=>{
+const all=shuffle(PACK_OK.concat(PACK_NO));const sel=new Set();
+app.innerHTML=head(l,1,0,[],'Pack your file')+`<div class="card pop"><p class="q">Pack your study-abroad admission file</p>
+<p class="hint" style="margin-top:-8px">Tap the 7 things a university abroad would ask for. You can check as many times as you like.</p>
+<div class="chips" id="pk">${all.map((x,k)=>`<button class="chipb" aria-pressed="false" data-k="${k}">${x}</button>`).join('')}</div>
+<div class="row" style="justify-content:flex-end"><button class="btn" id="chk">Check my file</button></div><div id="fb" role="status"></div></div>`+coach(HINTS.PACK)+foot(base);
+$('#quit').onclick=renderMap;
+app.querySelectorAll('#pk .chipb').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;if(sel.has(k))sel.delete(k);else sel.add(k);b.setAttribute('aria-pressed',String(sel.has(k)))});
+$('#chk').onclick=()=>{
+let good=0,extra=0;
+app.querySelectorAll('#pk .chipb').forEach(b=>{const k=+b.dataset.k,x=all[k];if(!sel.has(k))return;
+if(PACK_OK.includes(x)){good++;b.disabled=true;b.removeAttribute('aria-pressed');b.classList.add('right');b.textContent='✓ '+x}
+else{extra++;sel.delete(k);b.setAttribute('aria-pressed','false')}});
+if(good<PACK_OK.length){$('#fb').innerHTML=`<div class="fb pop"><b>${good} of 7 packed. ${7-good} more to find.</b>${extra?(extra===1?'One item is':extra+' items are')+' not needed for this file, so we took '+(extra===1?'it':'them')+' out. ':''}Keep packing. If you are stuck, open the hint below.</div>`;return}
+$('#chk').remove();app.querySelectorAll('#pk .chipb').forEach(b=>{b.disabled=true});
+$('#fb').innerHTML=`<div class="fb ok pop"><b>Your file is ready! +${pts} XP</b>The checklist: marks cards, experience certificate (if needed), IELTS/TOEFL scores, SOP, LORs, official transcripts and resume/CV.</div><div class="row" style="justify-content:flex-end"><button class="btn" id="nx">Continue</button></div>`;
+$('#lx').textContent=base+pts;$('#nx').onclick=()=>done(pts);$('#nx').focus();
+};
+};
+
+function startLevel(id){
+if(!S.lead){openSignup(()=>startLevel(id));return}
+showHero(false);window.scrollTo(0,0);
+const l=LEVELS[id-1];
+const P={
+1:[mcq(L1)],
+2:[mcq(L2,{keep:true})],
+3:[mcq(L3,{keep:true})],
+4:[mcq(shuffle(L4),{keep:true,label:'Who’s who'}),selfCheck(40)],
+5:[order('Put the four industrial revolutions in order, from the 1st to the 4th.',REV,40,'1st: mechanisation, steam and water power. 2nd: mass production and electricity. 3rd: electronics, IT and automation. 4th: cyber-physical systems.'),mcq(L5)],
+6:[mcq(L6)],
+7:[pack(70),mcq(L7)],
+8:[mcq(L8,{tf:true,label:'True or false'})]
+}[id];
+if(id===8)runParts(l,P,xp=>cardForm(l,xp));else runParts(l,P);
+}
+
+function finish(l,xp){
+S.xp[l.id]=Math.max(S.xp[l.id]||0,Math.min(xp,l.max));S.done[l.id]=true;save();updXP();notifyDone();
+const won=earned(l);
+app.innerHTML=`<div class="play"><div class="card pop" style="text-align:center">
+${badgeSvg(l,won,80)}
+<h2 style="font-size:28px;margin-top:8px">${won?'Badge unlocked: '+l.name:'Level complete'}</h2>
+<p class="big" style="margin:12px 0 4px">${xp}<span style="font-size:22px"> / ${l.max} XP</span></p>
+<p class="muted">Great work on ${l.topic.toLowerCase()}.</p>
+<div class="coach" style="text-align:left"><div><b>Talk about it together</b><p>${TALK[l.id-1]}</p></div></div>
+<div class="row" style="justify-content:center"><button class="ghost" id="again">Replay level</button>${l.id<8?'<button class="btn" id="nextL">Next level</button>':'<button class="btn" id="fin">See your results</button>'}</div>
+<div class="row" style="justify-content:center;margin-top:6px"><button class="linkbtn" id="map">Back to map</button></div></div></div>`;
+$('#again').onclick=()=>startLevel(l.id);$('#map').onclick=renderMap;
+const n=$('#nextL');if(n)n.onclick=()=>startLevel(l.id+1);
+const f=$('#fin');if(f)f.onclick=renderFinal;
+}
+
+function badgeSvg(l,on,size){
+return `<svg width="${size}" height="${size}" viewBox="0 0 80 80" aria-hidden="true"><path d="M40 4 L70 18 V44 C70 60 56 72 40 76 C24 72 10 60 10 44 V18Z" fill="${on?l.color:'#9AA6B0'}"/><path d="M40 12 L62 22 V44 C62 56 52 65 40 68 C28 65 18 56 18 44 V22Z" fill="none" stroke="#FBF8F2" stroke-width="2" opacity=".6"/><text x="40" y="50" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-size="24" font-weight="800" fill="#FBF8F2">${l.id}</text><circle cx="40" cy="14" r="4" fill="#F2A541"/></svg>`;
+}
+
+const CARD_P='Project 1 learning card';
+const TAKE_PH='For example: colleges look at more than my marks';
+const LEARN=['Career planning gives me direction and motivation', 'Knowing myself is the first step', 'There are many study majors and entrance exams', 'Colleges look at a holistic profile, not just marks', 'The 16 skills for the 21st century', 'My RIASEC personality type', 'How the 4th Industrial Revolution is changing jobs', 'What a liberal arts education offers', 'What studying abroad involves'];
+const NEXT=['Talk with my parents about what I learned', 'Discuss my RIASEC type with a parent or teacher', 'Try one new activity or club this term', 'Read about one new-age career', 'Work on one of the 16 skills', 'Ask about a psychometric assessment', 'Start a folder of my certificates and achievements', 'Bring one question to the next session'];
+/* Learning card */
+function cardForm(l,tfxp){
+const c=S.card||{};
+const chips=(name,legend,hint,list,max,sel)=>`<fieldset data-f="${name}" data-max="${max}"><legend>${legend}</legend><p class="hint" style="margin:0">${hint}</p><div class="chips">${list.map(x=>`<button type="button" class="chipb" aria-pressed="${(sel||[]).includes(x)}">${x}</button>`).join('')}</div></fieldset>`;
+app.innerHTML=head(l,2,1,['ok'],'Learning card')+`<form class="card pop" id="cf"><p class="pre">Part B · 60 XP</p><p class="q">What I learned · My next 2 steps</p>
+<div class="field"><label for="cn"><b>Name</b></label><input id="cn" maxlength="30" value="${esc(c.name||S.name||'')}"></div>
+<div class="field"><label for="cg"><b>Grade</b></label><select id="cg">${[9,10,11,12].map(g=>`<option ${String(c.grade)===String(g)?'selected':''}>${g}</option>`).join('')}</select></div>
+${chips('lr','Things I learned','Choose up to 5.',LEARN,5,c.learn)}
+<div class="field"><label for="cw"><b>My biggest takeaway, in my own words</b> <span class="hint">(optional)</span></label><textarea id="cw" rows="2" maxlength="160" placeholder="${TAKE_PH}">${esc(c.own||'')}</textarea></div>
+${chips('nx3','My 2 most important next steps','Choose the 2 steps that matter most to you and that you can really do.',NEXT,2,c.next)}
+<p id="err" class="hint" style="color:var(--coral);font-weight:700"></p>
+<div class="row" style="justify-content:flex-end;margin:0"><button class="btn" type="submit">Create my card</button></div></form>`;
+app.querySelectorAll('fieldset').forEach(fs=>{const max=+fs.dataset.max;fs.querySelectorAll('.chipb').forEach(b=>b.onclick=()=>{const on=b.getAttribute('aria-pressed')==='true';if(!on&&fs.querySelectorAll('[aria-pressed=true]').length>=max)return;b.setAttribute('aria-pressed',String(!on))})});
+$('#cf').onsubmit=e=>{e.preventDefault();
+const get=n=>[...app.querySelectorAll(`[data-f=${n}] [aria-pressed=true]`)].map(b=>b.textContent);
+const card={name:$('#cn').value.trim(),grade:$('#cg').value,learn:get('lr'),own:$('#cw').value.trim(),next:get('nx3')};
+if(!card.name){$('#err').textContent='Add your name.';return}
+if(!card.learn.length){$('#err').textContent='Choose at least one thing you learned.';return}
+if(card.next.length!==2){$('#err').textContent='Choose exactly 2 next steps.';return}
+S.card=card;if(!S.name)S.name=card.name;
+S.xp[8]=Math.max(S.xp[8]||0,Math.min(l.max,tfxp+60));S.done[8]=true;save();updXP();notifyDone();
+showCard(l,tfxp);
+};
+}
+function cardHTML(c){return `<div class="rcard pop"><p class="eyb" style="margin:0">Career Clarity Cohort · ${CARD_P}</p><h3>${esc(c.name)}, Grade ${esc(c.grade)}</h3>
+<dl><div class="wide"><dt>What I learned</dt><dd>${c.learn.map(esc).join('<br>')}</dd></div>
+${c.own?`<div class="wide"><dt>My biggest takeaway</dt><dd>${esc(c.own)}</dd></div>`:''}
+<div class="wide"><dt>My next 2 steps</dt><dd>${c.next.map((x,i)=>(i+1)+'. '+esc(x)).join('<br>')}</dd></div></dl></div>`}
+function cardText(c){return `Career Clarity Cohort · ${CARD_P}\n${c.name}, Grade ${c.grade}\nWhat I learned:\n${c.learn.map(x=>'- '+x).join('\n')}${c.own?'\nMy biggest takeaway: '+c.own:''}\nMy next 2 steps:\n${c.next.map((x,i)=>(i+1)+'. '+x).join('\n')}`}
+function showCard(l,tfxp){
+app.innerHTML=`<div class="play">${cardHTML(S.card)}
+<div class="row"><button class="ghost" id="edit">Edit card</button><span><button class="ghost" id="cp">Copy card text</button> <button class="btn" id="fin">See your results</button></span></div>
+<p class="hint" id="cpm" role="status"></p><div class="coach"><div><b>Talk about it together</b><p>${TALK[7]}</p></div></div></div>`;
+$('#edit').onclick=()=>cardForm(l,tfxp);
+$('#cp').onclick=()=>copy(cardText(S.card));
+$('#fin').onclick=renderFinal;
+}
+async function copy(t){try{await navigator.clipboard.writeText(t);$('#cpm').textContent='Copied. Paste it into a message to share with your family or teacher.'}catch(e){$('#cpm').textContent='Copy was blocked here. Select the card text and copy it manually.'}}
+
+/* Sends a form to Netlify, where it appears under Forms */
+async function sendForm(name,data){
+const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({'form-name':name,'bot-field':'',...data}),keepalive:true});
+if(!r.ok)throw new Error(r.status);
+}
+
+/* Alerts: every event goes to Supernotes; a partner's own referrals also go to that partner's form */
+const partnerData=(l,event)=>({subject:event==='Signed up'?'New referral signed up':'Your referral finished Project 1',name:l.name,event,phone:l.phone,email:l.email,grade:l.grade});
+let sendingDone=false;
+async function notifyDone(){
+const l=S.lead;if(sendingDone||!l||!LEVELS.every(x=>S.done[x.id]))return;
+const sent=S.sentDone||{};sendingDone=true;
+try{if(!sent.us){await sendForm('project-1-complete',{subject:'Project 1 completed',name:l.name,phone:l.phone,email:l.email,grade:l.grade,partner:l.partner,xp:total()+' of '+MAXXP});sent.us=true}}catch(e){}
+try{if(!sent.partner&&PARTNERS[l.partner]){await sendForm('partner-'+l.partner,partnerData(l,'Finished Project 1'));sent.partner=true}}catch(e){}
+sendingDone=false;if(S.lead===l){S.sentDone=sent;save()}
+}
+
+/* Delivery address, once all 8 levels are done */
+const STATES=['Andaman and Nicobar Islands','Andhra Pradesh','Arunachal Pradesh','Assam','Bihar','Chandigarh','Chhattisgarh','Dadra and Nagar Haveli and Daman and Diu','Delhi','Goa','Gujarat','Haryana','Himachal Pradesh','Jammu and Kashmir','Jharkhand','Karnataka','Kerala','Ladakh','Lakshadweep','Madhya Pradesh','Maharashtra','Manipur','Meghalaya','Mizoram','Nagaland','Odisha','Puducherry','Punjab','Rajasthan','Sikkim','Tamil Nadu','Telangana','Tripura','Uttar Pradesh','Uttarakhand','West Bengal'];
+function claimHTML(){
+if(!S.lead)return '';
+const left=LEVELS.filter(l=>!S.done[l.id]).length;
+if(left)return `<div class="card" style="margin-top:18px"><h3 style="font-size:20px;margin-bottom:6px">Your complimentary Supernotes</h3><p style="margin:0">Finish the ${left===1?'level':left+' levels'} you have left to claim it.</p></div>`;
+if(S.claim)return `<div class="card" id="claimed" tabindex="-1" style="margin-top:18px"><h3 style="font-size:20px;margin-bottom:6px">Thank you, we have your address</h3><p style="margin:0">We'll contact you on WhatsApp at ${esc(S.lead.phone)} about your complimentary Supernotes.</p></div>`;
+return `<form class="card" id="clForm" novalidate style="margin-top:18px;border-color:var(--sun)"><h3 style="font-size:22px;margin-bottom:6px">Claim your complimentary Supernotes</h3>
+<p style="margin:0 0 16px">You finished Project 1. Tell us where to send your printed notebook.</p>
+<div class="field"><label for="clName"><b>Name for the parcel</b></label><input id="clName" autocomplete="name" maxlength="80" value="${esc(S.lead.name)}"></div>
+<div class="field"><label for="clAddr"><b>House, street and area</b></label><textarea id="clAddr" rows="2" autocomplete="street-address" maxlength="300"></textarea></div>
+<div class="field"><label for="clCity"><b>City or town</b></label><input id="clCity" autocomplete="address-level2" maxlength="80"></div>
+<div class="field"><label for="clState"><b>State</b></label><select id="clState" autocomplete="address-level1"><option value="">Choose a state</option>${STATES.map(x=>`<option>${x}</option>`).join('')}</select></div>
+<div class="field"><label for="clPin"><b>PIN code</b></label><input id="clPin" inputmode="numeric" autocomplete="postal-code" maxlength="7"></div>
+<p id="clErr" role="alert" class="hint" style="color:var(--coral);font-weight:700;margin:0 0 10px"></p>
+<button class="btn" type="submit" id="clGo">Send my address</button>
+<p class="hint" style="margin:12px 0 0">📦 The printed notebook ships within India only. Outside India? The eBook, guides and resources are yours in <a href="https://nas.com/termsupernotes/" style="color:inherit">our community</a>.</p></form>`;
+}
+function bindClaim(){
+const f=$('#clForm');if(!f)return;
+f.onsubmit=async e=>{e.preventDefault();const go=$('#clGo');if(go.disabled)return;
+const v=id=>$(id).value.trim(),pin=v('#clPin').replace(/\s/g,'');
+const checks=[['#clName',v('#clName').length>1],['#clAddr',v('#clAddr').length>5],['#clCity',v('#clCity').length>1],['#clState',!!v('#clState')],['#clPin',/^[1-9]\d{5}$/.test(pin)]];
+checks.forEach(([id,ok])=>{$(id).setAttribute('aria-invalid',String(!ok));$(id).style.borderColor=ok?'':'var(--coral)'});
+const bad=checks.find(c=>!c[1]);
+if(bad){$('#clErr').textContent='Please check the highlighted details. The PIN code needs 6 digits.';$(bad[0]).focus();return}
+$('#clErr').textContent='';go.disabled=true;go.textContent='Sending…';
+try{await sendForm('supernotes-claim',{subject:'New Supernotes delivery request',name:v('#clName'),address:v('#clAddr'),city:v('#clCity'),state:v('#clState'),pincode:pin,phone:S.lead.phone,email:S.lead.email,grade:S.lead.grade,partner:S.lead.partner,xp:total()+' of '+MAXXP})}
+catch(err){$('#clErr').textContent='Your address could not be sent. Please check your internet and try again, or message us on WhatsApp at +91 99721 40555.';go.disabled=false;go.textContent='Send my address';return}
+S.claim=Date.now();save();
+if($('#clForm')){renderFinal();$('#claimed').focus();$('#claimed').scrollIntoView({block:'center'})}
+};
+}
+
+function renderFinal(){
+showHero(false);window.scrollTo(0,0);
+const t=total(),pct=t/MAXXP,won=LEVELS.filter(earned).length;
+const rank=pct>=.85?['Career Navigator','You have mastered the essentials and are ready for Project 2: Career Exploration.']:pct>=.6?['Career Explorer','A solid base. Finish the levels you have left to complete the picture.']:['Career Starter','Good start. Go through the Project 1 guide with your family and carry on with the levels.'];
+app.innerHTML=`<div class="play"><div class="card pop" style="text-align:center"><span class="tagline">Project 1 results${S.name?' for '+esc(S.name):''}</span>
+<p class="big" style="margin:10px 0 0">${t}<span style="font-size:22px"> / ${MAXXP} XP</span></p>
+<h2 style="font-size:28px;margin-top:8px">Rank: ${rank[0]}</h2><p class="muted">${rank[1]}</p></div>
+${claimHTML()}
+<h3 style="font-size:20px;margin-top:24px">Badges: ${won} of 8</h3>
+<div class="badges">${LEVELS.map(l=>`<div class="badge ${earned(l)?'':'off'}">${badgeSvg(l,earned(l),52)}${l.name}<br><span class="muted" style="font-weight:600">${earned(l)?'Won':'Not yet'} · ${S.xp[l.id]||0}/${l.max}</span></div>`).join('')}</div>
+${S.card?cardHTML(S.card)+'<div class="row"><span></span><button class="ghost" id="cp">Copy card text</button></div><p class="hint" id="cpm" role="status"></p>':''}
+<div class="card" style="margin-top:18px"><h3 style="font-size:20px;margin-bottom:6px">Talk about it as a family</h3><p style="margin:0">Which topic was newest to you? Did your Holland code match what your parent or teacher guessed? Which of your two next steps will you start this week? Bring your learning card to the Project 2 session.</p></div>
+<div class="row" style="justify-content:center"><button class="btn" id="map">Back to the quest map</button></div></div>`;
+bindClaim();$('#map').onclick=renderMap;const c=$('#cp');if(c)c.onclick=()=>copy(cardText(S.card));
+}
+
+/* ---------- Partner credit and sign-up ---------- */
+const PARTNERS={mudhanur:'Mudhanur'},PKEY='career-quest-partner',PDAYS=30;
+const getP=()=>{try{const p=JSON.parse(localStorage.getItem(PKEY));if(p&&PARTNERS[p.code]&&Date.now()-p.at<PDAYS*864e5)return p}catch(e){}return null};
+const readP=()=>{const m=location.hash.match(/^#partner-([a-z0-9-]+)$/);if(m&&PARTNERS[m[1]]){try{localStorage.setItem(PKEY,JSON.stringify({code:m[1],at:Date.now()}))}catch(e){}}};
+const showP=()=>{const p=getP(),r=$('#refBy');$('#suPart').textContent=p?' '+PARTNERS[p.code]+', who recommended us, will also get these details, can contact me, and will hear when Project 1 is finished.':'';if(p){r.textContent='Recommended by '+PARTNERS[p.code];r.hidden=false}else{r.hidden=true}};
+readP();showP();
+addEventListener('hashchange',()=>{readP();showP()});
+let afterSignup=null;
+function openSignup(fn){afterSignup=fn;showP();$('#suErr').textContent='';$('#su').showModal();$('#suName').focus()}
+function ebookCard(){if(!S.lead)return '';return `<div class="card ebk"><span class="cover" aria-hidden="true">Project 1 eBook</span><div><h3 style="font-size:19px">Start here: the audio-guided eBook</h3><p class="muted" style="margin:4px 0 0">Read and listen to Essentials of Career Planning, then play the 8 levels below. On the live site the eBook is embedded right here.</p></div><a class="btn" href="https://simplebooklet.com/project1essentials">Open the eBook</a></div>`}
+$('#suClose').onclick=()=>$('#su').close();
+$('#su').addEventListener('click',e=>{if(e.target===$('#su'))$('#su').close()});
+$('#suForm').onsubmit=async e=>{e.preventDefault();const go=$('#suGo');if(go.disabled)return;
+const f={name:$('#suName'),phone:$('#suPhone'),email:$('#suEmail'),grade:$('#suGrade')};const bad=[];
+const mark=(el,ok)=>{el.setAttribute('aria-invalid',ok?'false':'true');if(!ok)bad.push(el)};
+const cc=$('#suCc').value;const digits=f.phone.value.replace(/\D/g,'').replace(/^0+/,'').replace(new RegExp('^'+cc+'(?=\\d{7,})'),'');
+mark(f.name,f.name.value.trim().length>1);mark(f.phone,cc==='91'?/^[6-9]\d{9}$/.test(digits):/^\d{7,12}$/.test(digits));mark(f.email,/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value.trim()));mark(f.grade,!!f.grade.value);
+if(!$('#suOk').checked)bad.push($('#suOk'));
+if(bad.length){$('#suErr').textContent='Please check the highlighted details: a valid WhatsApp number, a valid email, a grade, and the consent box.';bad[0].focus();return}
+const p=getP();
+const lead={name:f.name.value.trim(),phone:'+'+cc+digits,email:f.email.value.trim(),grade:f.grade.value,partner:p?p.code:'direct',at:Date.now()};
+$('#suErr').textContent='';go.disabled=true;go.textContent='Sending…';
+try{
+await sendForm('project-1-signup',{subject:'New Project 1 sign-up',name:lead.name,phone:lead.phone,email:lead.email,grade:lead.grade,partner:lead.partner,consent:'yes'});
+}catch(err){$('#suErr').textContent='Your details could not be sent. Please check your internet and try again, or message us on WhatsApp at +91 99721 40555.';return}
+finally{go.disabled=false;go.textContent='Start Project 1'}
+S.lead=lead;save();
+if(PARTNERS[lead.partner])sendForm('partner-'+lead.partner,partnerData(lead,'Signed up')).catch(()=>{});
+$('#suForm').reset();$('#su').close();
+const fn=afterSignup;afterSignup=null;if(fn)fn();
+};
+$('#startBtn').onclick=()=>{if(!S.lead){openSignup(()=>{renderMap();app.scrollIntoView()});return}const nx=LEVELS.find(l=>!S.done[l.id]);startLevel(nx?nx.id:1)};
+$('#home').onclick=renderMap;
+if(Object.keys(S.done).length)$('#startBtn').textContent='Continue the project';
+renderMap();notifyDone();
+}
+</script>
+</body>
+</html>

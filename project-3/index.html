@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Career Quest – Project 3 College Planning</title>
+<meta name="claude:search" content="A gamified review simulator for students in grades 9 to 12 on college planning: a Grade 9 to 12 timeline, types of institutions and regulators, choosing a college with NIRF and NAAC, dream, target and safety lists, admission steps and counselling, documents, and fees, scholarships and loans. Eight levels on a mountain map mix scenario questions, ordering, picking and a true-or-false assessment, ending with a learning card. Navy and saffron game style with XP and badges.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FBF8F2,#0F1C28);--ink:light-dark(#14283A,#F1EDE6);--soft:light-dark(#4F5D69,#B5C3CE);--panel:light-dark(#FFFFFF,#18293A);--line:light-dark(#E5DFD3,#2C4157);--navy:#14283A;--navy2:#0D1D2B;--sun:#F2A541;--coral:light-dark(#B8382A,#FF8A73);--good:light-dark(#0E6F4D,#5EDDAE);--goodbg:light-dark(#E2F5EC,#163D31);--badbg:light-dark(#FCE7E2,#47231C);--chip:light-dark(#F2ECE1,#203448)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Inter',Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Montserrat',Arial,sans-serif;line-height:1.1;margin:0;font-weight:800}
+button,input,select,textarea{font:inherit;font-size:16px}
+button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:10px 18px;font-weight:700}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+.btn{background:var(--sun);color:#14283A}
+.ghost{background:transparent;color:inherit;border:2px solid currentColor}
+.muted{color:var(--soft)}
+.sr{position:absolute;left:-9999px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--navy);color:#FBF8F2;position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap;padding-block:8px}
+.logo{font-family:'Montserrat',Arial,sans-serif;font-size:20px;font-weight:800;display:flex;align-items:center;gap:10px;background:none;color:inherit;padding:0}
+.xp{margin-left:auto;display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px}
+.xpbar{width:160px;height:12px;border-radius:8px;background:var(--navy2);overflow:hidden}
+.xpbar i{display:block;height:100%;background:var(--sun);width:0;transition:width .5s}
+</style>
+<header>
+<div class="wrap">
+<button class="logo" id="home" aria-label="Back to quest map">
+<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#F2A541"/><circle cx="17" cy="17" r="9" fill="none" stroke="#14283A" stroke-width="3"/><path d="M17 9 L20 17 L17 25 L14 17Z" fill="#B8382A"/></svg>
+Career Quest · College</button>
+<div class="xp"><span id="xpText">0 XP</span><div class="xpbar" role="progressbar" aria-label="Total XP" id="xpBar" aria-valuemin="0"><i id="xpFill"></i></div></div>
+</div>
+</header>
+
+<style>
+.hero{background:var(--navy);color:#FBF8F2;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center;padding-block:28px 0}
+.hero h1{font-size:clamp(32px,4.6vw,48px);line-height:1.08}
+.hero p{color:#CBD7E1;max-width:60ch}
+.eyb{font-family:'Montserrat',Arial,sans-serif;font-weight:700;color:var(--sun);font-size:14px;margin:0 0 8px}
+.start{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 28px}
+.start input{flex:1 1 180px;border-radius:12px;border:2px solid #34506B;background:var(--navy2);color:#FBF8F2;padding:10px 14px;min-height:44px}
+.start input::placeholder{color:#93A8BA}
+.mapart{align-self:end}
+.mapart svg{display:block;width:100%;height:auto}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.mapart{max-width:520px}}
+</style>
+<section class="hero" id="heroSec">
+<div class="wrap">
+<div>
+<p class="eyb">Project 3 · Essentials of College Planning</p>
+<h1>Eight steps from career choice to college seat</h1>
+<p>Plan your timeline, decode institutions and rankings, build a dream-target-safety list, master admission steps and counselling, organise your documents and plan the money. Finish with your learning card: what you learned and your 2 most important next steps.</p>
+<form class="start" id="startForm">
+<label class="sr" for="nameIn">Your first name</label>
+<input id="nameIn" maxlength="30" placeholder="Your first name" autocomplete="given-name">
+<button class="btn" type="submit" id="startBtn">Start the quest</button>
+</form>
+</div>
+<div class="mapart">
+<svg viewBox="0 0 560 300" role="img" aria-label="Illustrated valley with a winding trail of eight stops leading to signposts and a flag">
+<path d="M0 300 L110 150 L200 220 L290 90 L380 190 L470 70 L560 160 L560 300Z" fill="#0D1D2B"/>
+<path d="M470 70 L446 106 L462 100 L474 112 L486 98 L500 106Z" fill="#FBF8F2" opacity=".9"/>
+<path d="M0 300 L100 240 L210 280 L320 226 L440 270 L560 236 L560 300Z" fill="#22405C"/>
+<path d="M40 286 C110 284 150 262 210 262 S320 262 330 226 S270 180 330 160 S440 150 470 76" fill="none" stroke="#F2A541" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round"/>
+<g id="stops"></g>
+<path d="M470 76 V38 L494 46 L470 54" fill="#B8382A" stroke="#FBF8F2" stroke-width="2"/>
+<g transform="translate(120 196)"><rect x="-2" y="0" width="4" height="40" fill="#FBF8F2"/><path d="M0 4 H30 L38 10 L30 16 H0Z" fill="#F2A541"/><path d="M0 20 H-30 L-38 26 L-30 32 H0Z" fill="#FBF8F2"/></g>
+<circle cx="90" cy="58" r="26" fill="#F2A541" opacity=".95"/>
+</svg>
+</div>
+</div>
+</section>
+
+<style>
+main{padding-block:28px 56px}
+.map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:900px){.map{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.map{grid-template-columns:minmax(0,1fr)}}
+.lv{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:6px;text-align:left;color:var(--ink);font-weight:400}
+.lv:not(:disabled):hover{border-color:var(--sun)}
+.lv:disabled{opacity:.55;cursor:not-allowed}
+.lv .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.num{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-family:'Montserrat',Arial,sans-serif;font-weight:800;font-size:18px;background:var(--navy);color:#FBF8F2;flex:none}
+.lv h3{font-size:19px}
+.lv p{margin:0;color:var(--soft);font-size:14px}
+.stat{font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px;background:var(--chip);text-align:right}
+.stat.done{background:var(--goodbg);color:var(--good)}
+.maphead{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.maphead h2{font-size:28px}
+.linkbtn{background:none;color:var(--soft);text-decoration:underline;padding:0 4px;font-weight:600;font-size:14px}
+.tagline{font-size:13px;font-weight:700;color:var(--soft)}
+</style>
+<main class="wrap" id="app" aria-live="polite"></main>
+
+<style>
+.play{max-width:760px;margin:0 auto}
+.lvhead{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.lvhead h2{font-size:clamp(24px,3.6vw,32px)}
+.prog{display:flex;gap:5px;margin:14px 0 18px}
+.prog i{flex:1;height:8px;border-radius:6px;background:var(--line)}
+.prog i.ok{background:var(--good)}.prog i.no{background:var(--coral)}.prog i.cur{background:var(--sun)}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:20px;padding:22px}
+.q{font-family:'Montserrat',Arial,sans-serif;font-weight:700;font-size:clamp(19px,2.6vw,23px);line-height:1.3;margin:0 0 16px}
+.opts{display:grid;gap:10px}
+.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opt{background:var(--chip);color:var(--ink);text-align:left;font-weight:600;border:2px solid transparent;padding:14px 16px}
+.opts.two .opt{text-align:center;font-family:'Montserrat',Arial,sans-serif;font-size:22px;font-weight:800;min-height:72px}
+.opt:not(:disabled):hover{border-color:var(--sun)}
+.opt.right{background:var(--goodbg);border-color:var(--good)}
+.opt.wrong{background:var(--badbg);border-color:var(--coral)}
+.opt:disabled{cursor:default}
+.fb{margin-top:16px;border-radius:14px;padding:14px 16px;background:var(--chip)}
+.fb b{display:block;margin-bottom:2px}
+.fb.ok b{color:var(--good)}.fb.no b{color:var(--coral)}
+.row{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:16px;flex-wrap:wrap}
+.pill{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;background:var(--sun);color:#14283A;margin-bottom:8px}
+.pre{font-size:13px;font-weight:700;color:var(--soft);margin:0 0 6px}
+@media(max-width:520px){.opts.grid{grid-template-columns:minmax(0,1fr)}}
+.seq{display:grid;gap:10px}
+.slot{border:2px dashed var(--line);border-radius:12px;padding:12px 16px;min-height:52px;display:flex;align-items:center;gap:10px;font-weight:700;background:transparent;color:var(--ink);text-align:left}
+.slot.fill{border-style:solid;background:var(--chip)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.chipb{background:var(--chip);color:var(--ink);border:2px solid transparent;border-radius:999px;padding:8px 14px;font-weight:600;min-height:44px;text-align:left}
+.chipb[aria-pressed=true]{background:var(--navy);color:#FBF8F2;border-color:var(--sun)}
+.chipb.right{background:var(--goodbg);border-color:var(--good);color:var(--ink)}
+.chipb.wrong{background:var(--badbg);border-color:var(--coral);color:var(--ink)}
+.chipb.missed{border-style:dashed;border-color:var(--good)}
+fieldset{border:0;padding:0;margin:0 0 18px}
+legend{font-weight:700;margin-bottom:4px}
+.hint{font-size:14px;color:var(--soft)}
+.field{display:grid;gap:6px;margin-bottom:18px}
+.field input,.field select,.field textarea{border:2px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);padding:10px 12px;min-height:44px}
+.rcard{background:var(--navy);color:#FBF8F2;border-radius:22px;padding:26px}
+.rcard h3{font-size:26px;margin-bottom:4px}
+.rcard dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 22px;margin:18px 0 0}
+.rcard dt{font-size:13px;font-weight:700;color:var(--sun)}
+.rcard dd{margin:2px 0 0;font-size:16px}
+.rcard .wide{grid-column:1/-1}
+@media(max-width:520px){.rcard dl{grid-template-columns:minmax(0,1fr)}}
+.badges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+@media(max-width:620px){.badges{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.badge{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:14px;text-align:center;font-weight:700;font-size:13px}
+.badge svg{display:block;margin:0 auto 6px}
+.badge.off{opacity:.45}
+.big{font-family:'Montserrat',Arial,sans-serif;font-weight:800;font-size:clamp(42px,8vw,68px);color:var(--navy);line-height:1}
+:root[data-theme=dark] .big{color:var(--sun)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .big{color:var(--sun)}}
+.clus{display:grid;gap:12px;margin:10px 0}
+.clus div{border-radius:16px;padding:14px 16px;color:#fff;text-align:left}
+.clus b{font-family:'Montserrat',Arial,sans-serif;font-size:20px;display:block}
+.bars{display:grid;gap:6px;margin:14px 0 0;text-align:left}
+.bars p{margin:0;display:grid;grid-template-columns:9em minmax(0,1fr) 2em;gap:8px;align-items:center;font-size:13px;font-weight:700}
+.bars span{height:10px;border-radius:6px;background:var(--line);overflow:hidden}
+.bars span i{display:block;height:100%}
+.likert{display:flex;gap:8px;flex-wrap:wrap}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+.pop{animation:pop .25s ease-out}
+</style>
+
+<script>
+{
+/* ---------- Content: Project 3 · Essentials of College Planning ---------- */
+const L1=[
+{pre:'Your college-planning timeline',q:'Grade 9: what is the most useful college-planning step?',opts:['Build strong basics and try activities to discover your interests','Fill in college application forms','Pay a deposit to a college'],a:0,why:'Early years are for strong foundations and exploring. Applications come much later.'},
+{pre:'Your college-planning timeline',q:'Grade 10: what is the key college-planning decision?',opts:['Choosing Class 11 subjects that keep your target courses open','Choosing a hostel room','Accepting a seat in counselling'],a:0,why:'Your Class 11–12 subjects decide which courses and entrance exams you are eligible for.'},
+{pre:'Your college-planning timeline',q:'Grade 11: what should be on your to-do list?',opts:['Shortlist courses and colleges, check eligibility and begin exam preparation','Nothing until board exams are over','Only focus on sports'],a:0,why:'Grade 11 is when shortlisting and serious preparation begin.'},
+{pre:'Your college-planning timeline',q:'Grade 12: what happens this year?',opts:['Register for entrance exams, apply and take part in counselling','Choose Class 11 subjects','Start exploring careers for the first time'],a:0,why:'Most registrations, exams, applications and counselling happen in or just after Grade 12.'},
+{q:'Why should you plan before Grade 12 starts?',opts:['Many entrance exam registrations open months before board exams','Colleges only accept early planners','Planning is not needed in India'],a:0,why:'Registration windows can open months before the exams, so late planners can miss them.'},
+{q:'Who conducts JEE Main, NEET-UG and CUET-UG?',opts:['The National Testing Agency (NTA)','Each college separately','CBSE'],a:0,why:'NTA runs these national exams. Always check dates on its official website.'},
+{q:'Why keep a folder of certificates and achievements from Grade 9 onwards?',opts:['It makes applications, scholarships and interviews much easier later','Colleges only read Grade 8 certificates','It replaces your marksheets'],a:0,why:'A ready record saves stress, and it is especially useful for applications abroad.'},
+{q:'Who should be part of college planning?',opts:['The student, parents and a school counsellor or mentor','Only the student’s friends','Only the coaching centre'],a:0,why:'Planning works best as a team, with the student at the centre.'}
+];
+const L2=[
+{q:'IITs, NITs and AIIMS are recognised by Parliament as…',opts:['Institutes of National Importance','Private coaching centres','Foreign universities'],a:0,why:'Institutes of National Importance are set up or declared by Acts of Parliament.'},
+{q:'Which body recognises universities in India?',opts:['UGC (University Grants Commission)','NTA','BCI'],a:0,why:'UGC recognises universities. Check its list before you apply.'},
+{q:'Which body approves technical institutions such as engineering and management colleges?',opts:['AICTE','NMC','COA'],a:0,why:'AICTE (All India Council for Technical Education) approves technical institutions.'},
+{q:'Which body regulates medical education?',opts:['NMC (National Medical Commission)','AICTE','UGC only'],a:0,why:'NMC regulates medical colleges and the MBBS degree.'},
+{q:'Which body regulates legal education?',opts:['BCI (Bar Council of India)','COA','NTA'],a:0,why:'BCI recognises law degrees and law colleges.'},
+{q:'Which body regulates architecture education?',opts:['COA (Council of Architecture)','AICTE','BCI'],a:0,why:'COA sets standards for architecture courses and registers architects.'},
+{q:'Most central universities admit undergraduates through…',opts:['CUET-UG','JEE Advanced','CLAT'],a:0,why:'CUET-UG is the common entrance test for central universities and many others.'},
+{q:'What does an autonomous college do differently from a regular affiliated college?',opts:['It sets its own syllabus and exams, while the degree comes from its parent university','It awards foreign degrees','It needs no recognition'],a:0,why:'Autonomy gives freedom over curriculum and exams; the degree is still awarded by the university.'}
+];
+const Q_OK=['Recognition and accreditation (approvals, NAAC grade)','Faculty quality','Placement and higher-study record','Course curriculum and specialisations','Total cost, including hostel','Location and safety','Labs, libraries and facilities'];
+const Q_NO=['My best friend is going there','It has the most Instagram ads','The canteen menu','A celebrity once studied there'];
+const L3=[
+{q:'NIRF, published by the Ministry of Education, is…',opts:['India’s official national ranking of higher-education institutions','An entrance exam','A scholarship'],a:0,why:'The National Institutional Ranking Framework ranks institutions by category each year.'},
+{q:'NAAC accreditation grades range from…',opts:['A++ at the top to C','1 to 10','Gold to bronze'],a:0,why:'NAAC grades run from A++ down to C; higher grades signal stronger quality.'},
+{q:'Before paying any fee, what is the most important check?',opts:['That the college and course are recognised by the right regulator','That the brochure is glossy','That the college is close to a mall'],a:0,why:'UGC even publishes a list of fake universities. A degree from an unrecognised institution may not be valid.'}
+];
+const L4=[
+{q:'What is a dream (reach) college?',opts:['One whose usual admits score well above your expected score','One you are almost sure to get into','One you have never heard of'],a:0,why:'Dream colleges are worth a try, but admission is not likely.'},
+{q:'What is a target (match) college?',opts:['One whose usual admits score around your expected score','One far above your level','One you dislike'],a:0,why:'Target colleges are a realistic fit for your scores and profile.'},
+{q:'What is a safety college?',opts:['One whose usual admits score comfortably below your expected score, and you would happily attend','Any college at all','The most expensive college'],a:0,why:'A safety must be a place you would be happy to join, not just any seat.'},
+{pre:'Sort the college',q:'Kiran expects about 85% in boards. College X’s last-year cutoff for his course was 97%.',opts:['Dream','Target','Safety'],a:0,keep:1,why:'The cutoff is well above his expected score, so it is a dream college.'},
+{pre:'Sort the college',q:'College Y’s cutoff last year was 84% for the same course.',opts:['Dream','Target','Safety'],a:1,keep:1,why:'The cutoff is close to his expected score, so it is a target college.'},
+{pre:'Sort the college',q:'College Z, which he likes, closed at 70% last year.',opts:['Dream','Target','Safety'],a:2,keep:1,why:'The cutoff is well below his expected score, and he likes it, so it is a safety.'},
+{q:'What should you use to sort colleges into dream, target and safety?',opts:['Previous years’ cutoffs or closing ranks from official sources','Rumours in a group chat','Only the college’s advertisement'],a:0,why:'Official cutoff and closing-rank data give the most realistic picture.'},
+{q:'What is the biggest risk of applying only to dream colleges?',opts:['Ending up with no admission at all','Too many offers','Lower fees'],a:0,why:'A balanced list has a few dream, several target and at least two safety options.'}
+];
+const PATHS=[
+{t:'Engineering admission in India',s:['Check eligibility and dates on the official website','Register for JEE Main','Appear for the exam','Receive your rank','Register for JoSAA counselling and fill choices','Accept your seat and complete document verification'],why:'Check, register, appear, get your rank, then counselling, seat acceptance and verification.'},
+{t:'Undergraduate admission in the USA',s:['Shortlist universities and check their requirements','Take required tests such as SAT and TOEFL or IELTS','Write essays and request recommendation letters','Submit applications, for example through the Common App','Compare offers and financial aid','Apply for a student visa'],why:'Shortlist, test, prepare essays and letters, apply, compare offers, then the visa.'}
+];
+const L5=[
+{q:'JoSAA counselling allots seats at…',opts:['IITs, NITs, IIITs and other government-funded technical institutes','Medical colleges','Law universities'],a:0,why:'JoSAA (Joint Seat Allocation Authority) runs counselling for these institutes.'},
+{q:'All India Quota medical seats through NEET-UG are allotted by…',opts:['MCC (Medical Counselling Committee)','JoSAA','UCAS'],a:0,why:'MCC runs All India Quota counselling; states run their own for state-quota seats.'},
+{q:'Most UK undergraduate applications go through…',opts:['UCAS','The Common App','CUET'],a:0,why:'UCAS is the central application service for UK universities.'},
+{q:'When filling choices in counselling, how should you order them?',opts:['Most preferred first, down to least preferred','Alphabetically','Cheapest first, no matter what you want'],a:0,why:'The system gives you the highest choice your rank allows, so order matters.'}
+];
+const D_OK=['Class 10 marksheet and pass certificate','Class 12 marksheet','Entrance exam scorecard and admit card','Transfer certificate (TC)','Migration certificate (if changing board or university)','Category or income certificate (if claiming)','ID proof and passport-size photos'];
+const D_NO=['Your phone bill','Gaming high scores','Your Grade 5 school ID card','A selfie at the college gate'];
+const L6=[
+{q:'How should you carry documents for admission?',opts:['Originals, self-attested photocopies and scanned copies','Only photos on your phone','Only originals, with no copies'],a:0,why:'Colleges often check originals and keep copies, and online forms need scans.'},
+{q:'Where can you get digital copies of CBSE marksheets and certificates?',opts:['DigiLocker','A social media app','The coaching centre'],a:0,why:'DigiLocker holds verified digital documents issued by boards and the government.'},
+{q:'What usually happens if you miss a document-verification or fee deadline?',opts:['You can lose the allotted seat','Nothing at all','The college waits for you'],a:0,why:'Deadlines in counselling are strict. Set reminders for every date.'}
+];
+const L7=[
+{q:'What does the total cost of attending college include?',opts:['Tuition, hostel, food, books, travel and other living costs','Only the tuition fee','Only the application fee'],a:0,why:'Plan for the full cost, not just tuition.'},
+{q:'Where can you apply for many central and state government scholarships in one place?',opts:['The National Scholarship Portal (NSP)','The college canteen','JoSAA'],a:0,why:'NSP is a single portal for many government scholarships.'},
+{q:'The INSPIRE scholarship (DST) supports high-achieving students who study…',opts:['Natural and basic sciences','Only management','Only sports'],a:0,why:'INSPIRE encourages top students to pursue science courses.'},
+{q:'Which government portal helps students compare and apply for education loans?',opts:['Vidya Lakshmi','DigiLocker','NIRF'],a:0,why:'The Vidya Lakshmi portal lists education loans from many banks.'},
+{q:'What is the difference between merit-based and need-based scholarships?',opts:['Merit-based rewards performance; need-based supports families with lower income','They are exactly the same','Need-based is only for sports'],a:0,why:'Many students qualify for one or both. Check every eligibility rule.'},
+{q:'Many IITs and NITs offer what for students from lower-income families?',opts:['Tuition fee waivers','Free cars','Guaranteed jobs'],a:0,why:'Fee waivers can reduce tuition sharply. Check current income limits on official sites.'},
+{q:'In India, interest paid on an education loan can be claimed as a tax deduction under…',opts:['Section 80E of the Income Tax Act','Section 377','No law at all'],a:0,why:'Section 80E allows a deduction on education loan interest for a set number of years.'},
+{q:'When comparing a college abroad, what should families also look at?',opts:['Living costs, currency changes and available scholarships or aid','Only the ranking','Only the weather'],a:0,why:'The real cost abroad depends on living costs, exchange rates and aid.'}
+];
+const L8=[
+{t:'TIMELINE',q:'College planning should begin only after Class 12 board exams.',a:0,why:'False. Registrations and preparation start well before.'},
+{t:'TIMELINE',q:'Your Class 11–12 subjects affect which courses you can apply for.',a:1,why:'True. Eligibility depends on them.'},
+{t:'INSTITUTIONS',q:'UGC recognises universities in India.',a:1,why:'True. Check that your college is recognised.'},
+{t:'INSTITUTIONS',q:'AICTE regulates medical colleges.',a:0,why:'False. NMC regulates medical education; AICTE approves technical institutions.'},
+{t:'CHOOSING A COLLEGE',q:'NIRF is India’s official national ranking framework.',a:1,why:'True. It is published by the Ministry of Education.'},
+{t:'CHOOSING A COLLEGE',q:'A college with many advertisements must be a good college.',a:0,why:'False. Check recognition, faculty, outcomes and cost instead.'},
+{t:'COLLEGE LIST',q:'A balanced list includes dream, target and safety colleges.',a:1,why:'True. It protects you from ending up with no admission.'},
+{t:'COLLEGE LIST',q:'A safety college can be any college, even one you would never attend.',a:0,why:'False. A safety must be a college you would be happy to join.'},
+{t:'APPLICATIONS',q:'JoSAA handles counselling for IITs and NITs.',a:1,why:'True. Along with IIITs and other government-funded technical institutes.'},
+{t:'APPLICATIONS',q:'In counselling, the order of your choices does not matter.',a:0,why:'False. You get the highest choice your rank allows, so order carefully.'},
+{t:'DOCUMENTS',q:'A migration certificate may be needed when you move to a different board or university.',a:1,why:'True. Keep it ready if you are changing boards.'},
+{t:'DOCUMENTS',q:'Missing a document-verification deadline has no effect on your seat.',a:0,why:'False. You can lose the allotted seat.'},
+{t:'MONEY MATTERS',q:'The National Scholarship Portal lists many government scholarships in one place.',a:1,why:'True. It is a single window for central and state schemes.'},
+{t:'MONEY MATTERS',q:'Tuition is the only cost families need to plan for.',a:0,why:'False. Hostel, food, books and travel add a lot.'},
+{t:'STUDY ABROAD',q:'Many US colleges accept applications through the Common App.',a:1,why:'True. One platform reaches hundreds of colleges.'},
+{t:'STUDY ABROAD',q:'UCAS is used to apply to universities in the UK.',a:1,why:'True. UCAS is the UK’s central application service.'}
+];
+const EXAMS=['JEE Main','JEE Advanced','NEET-UG','CUET-UG','CLAT','NATA','UCEED','NIFT','NCHM JEE','NDA','IPMAT','SAT','IELTS or TOEFL','Not sure yet'];
+const MONEY=['Merit scholarships','Need-based scholarships','Fee waiver','Education loan','Family savings'];
+
+/* ---------- Levels ---------- */
+const LEVELS=[
+{id:1,name:'Early Planner',title:'Your Timeline',topic:'When to do what, Grades 9–12',desc:'What to focus on in each grade, and why starting early matters.',color:'#6E4E9A',max:80},
+{id:2,name:'Campus Decoder',title:'Types of Institutions',topic:'Institutions and regulators',desc:'IITs, central universities, autonomous colleges and who regulates what.',color:'#2A5DA8',max:80},
+{id:3,name:'Quality Checker',title:'Choosing a College',topic:'What really matters',desc:'Pick the factors that count, then decode NIRF and NAAC.',color:'#A6790A',max:100},
+{id:4,name:'List Builder',title:'Dream, Target, Safety',topic:'Building a balanced college list',desc:'Sort colleges using cutoffs and build a safe, smart list.',color:'#0E7C66',max:80},
+{id:5,name:'Admissions Navigator',title:'Applications',topic:'Admission steps and counselling',desc:'Order the steps in India and the USA, then JoSAA, MCC and UCAS.',color:'#C2561C',max:120},
+{id:6,name:'Doc Keeper',title:'Documents',topic:'Admission paperwork',desc:'Pack your admission file and learn the document rules.',color:'#6A2C70',max:100},
+{id:7,name:'Money Smart',title:'Fees & Scholarships',topic:'Costs, scholarships and loans',desc:'Total cost, NSP, INSPIRE, fee waivers and education loans.',color:'#B23A48',max:80},
+{id:8,name:'College Planner Ace',title:'Final Assessment',topic:'True or false, all topics',desc:'Sixteen true-or-false checks, then your learning card.',color:'#14283A',max:220}
+];
+const MAXXP=LEVELS.reduce((a,l)=>a+l.max,0);
+
+const KEY='career-quest-p3-college-v1';
+let S={name:'',xp:{},done:{},card:null,all:false};
+try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw))}catch(e){}
+if(S.card&&!S.card.learn)S.card=null;
+let P2=null;
+try{const r=localStorage.getItem('career-quest-p2-exploration-v1');if(r)P2=JSON.parse(r)}catch(e){}
+if(!S.name&&P2&&P2.name)S.name=P2.name;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const total=()=>Object.values(S.xp).reduce((a,b)=>a+b,0);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const earned=l=>(S.xp[l.id]||0)>=Math.ceil(l.max*0.6);
+const unlocked=id=>S.all||id===1||S.done[id-1];
+const showHero=on=>{$('#heroSec').hidden=!on};
+$('#xpBar').setAttribute('aria-valuemax',MAXXP);
+
+function updXP(){const t=total();$('#xpText').textContent=t+' / '+MAXXP+' XP';$('#xpFill').style.width=Math.min(100,t/MAXXP*100)+'%';$('#xpBar').setAttribute('aria-valuenow',t);drawStops()}
+function drawStops(){
+const pts=[[58,285],[140,272],[214,262],[296,250],[322,214],[296,180],[352,158],[430,128]];
+$('#stops').innerHTML=pts.map((p,i)=>{const d=S.done[i+1];return `<circle cx="${p[0]}" cy="${p[1]}" r="12" fill="${d?'#F2A541':'#14283A'}" stroke="#FBF8F2" stroke-width="3"/><text x="${p[0]}" y="${p[1]+5}" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-size="13" font-weight="800" fill="${d?'#14283A':'#FBF8F2'}">${i+1}</text>`}).join('');
+}
+
+function renderMap(){
+showHero(true);
+const allDone=LEVELS.every(l=>S.done[l.id]);
+const p1note='';
+app.innerHTML=`<div class="maphead"><div><h2>${S.name?'Your quest, '+esc(S.name):'The quest map'}</h2><p class="muted" style="margin:4px 0 0">Eight steps through college planning. Earn 60% of a level’s XP to win its badge.</p>${p1note}</div>
+${allDone?'<button class="btn" id="finBtn">See your results</button>':''}</div>
+<div class="map">${LEVELS.map(l=>{const u=unlocked(l.id),d=S.done[l.id];return `<button class="lv" data-l="${l.id}" ${u?'':'disabled'}>
+<span class="top"><span class="num" style="background:${l.color}">${l.id}</span><span class="stat ${d?'done':''}">${d?(earned(l)?'Badge · ':'Done · ')+(S.xp[l.id]||0)+'/'+l.max:u?l.max+' XP':'Locked'}</span></span>
+<span class="tagline">${l.topic}</span><h3>${l.title}</h3><p>${l.desc}</p></button>`}).join('')}</div>
+<div class="row"><button class="linkbtn" id="allBtn">${S.all?'Facilitator mode on: all levels unlocked':'Facilitator mode: unlock all levels'}</button><button class="linkbtn" id="resetBtn">Reset progress</button></div>
+<div id="confirmBox"></div>`;
+app.querySelectorAll('.lv').forEach(b=>b.onclick=()=>startLevel(+b.dataset.l));
+$('#allBtn').onclick=()=>{S.all=!S.all;save();renderMap()};
+$('#resetBtn').onclick=()=>{$('#confirmBox').innerHTML=`<div class="card" style="margin-top:12px"><p style="margin:0 0 10px">Clear all XP, badges and your learning card on this device?</p><div class="row" style="justify-content:flex-start;margin:0"><button class="btn" id="yesR">Yes, reset</button><button class="ghost" id="noR">Cancel</button></div></div>`;$('#yesR').onclick=()=>{S={name:S.name,xp:{},done:{},card:null,all:false};save();updXP();renderMap()};$('#noR').onclick=()=>{$('#confirmBox').innerHTML=''}};
+const f=$('#finBtn');if(f)f.onclick=renderFinal;
+updXP();
+}
+
+function head(l,n,i,marks,label){
+return `<div class="play"><div class="lvhead"><span class="num" style="background:${l.color}">${l.id}</span><div><span class="tagline">Level ${l.id} · ${l.topic}${label?' · '+label:''}</span><h2>${l.title}</h2></div></div>
+<div class="prog" aria-label="Step ${i+1} of ${n}">${Array.from({length:n},(_,k)=>`<i class="${marks[k]||(k===i?'cur':'')}"></i>`).join('')}</div>`;
+}
+const foot=xp=>`<div class="row"><button class="linkbtn" id="quit">Back to map</button><span class="tagline">Level XP: <span id="lx">${xp}</span></span></div></div>`;
+
+function runParts(l,parts,after){
+let k=0,xp=0;
+const next=()=>{if(k>=parts.length){return after?after(xp):finish(l,xp)}const p=parts[k++];p(l,xp,g=>{xp+=g;next()})};
+next();
+}
+
+const mcq=(items,o={})=>(l,base,done)=>{
+let i=0,xp=0,marks=[];
+const step=()=>{
+if(i>=items.length)return done(xp);
+const it=items[i];const opts=o.tf?['False','True']:it.opts;
+const ord=o.tf||o.keep?opts.map((_,k)=>k):shuffle(opts.map((_,k)=>k));
+app.innerHTML=head(l,items.length,i,marks,o.label)+`<div class="card pop">
+${it.t?`<p class="pre">${it.t}</p>`:it.pre?`<p class="pre">${it.pre}</p>`:''}
+<p class="q">${it.q}</p>
+<div class="opts ${o.tf?'two':opts.length>3?'grid':''}">${ord.map(k=>`<button class="opt" data-k="${k}">${opts[k]}</button>`).join('')}</div>
+<div id="fb"></div></div>`+foot(base+xp);
+$('#quit').onclick=renderMap;
+let ans=false;
+app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+if(ans)return;ans=true;const k=+b.dataset.k,ok=k===it.a;
+if(ok)xp+=10;marks[i]=ok?'ok':'no';
+app.querySelectorAll('.opt').forEach(x=>{x.disabled=true;const kk=+x.dataset.k;if(kk===it.a)x.classList.add('right');else if(kk===k)x.classList.add('wrong')});
+$('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'} pop"><b>${ok?'Correct! +10 XP':'Not quite.'}</b>${it.why}</div>
+<div class="row" style="justify-content:flex-end"><button class="btn" id="nx">${i===items.length-1?'Continue':'Next'}</button></div>`;
+$('#lx').textContent=base+xp;$('#nx').focus();
+$('#nx').onclick=()=>{i++;step()};
+});
+};
+step();
+};
+
+const order=(title,steps,pts,why,idx,n)=>(l,base,done)=>{
+let picked=[],tries=0;const pool=shuffle(steps);
+const marks=Array(idx).fill('ok');
+const draw=()=>{
+app.innerHTML=head(l,n,idx,marks,'Put in order')+`<div class="card pop"><p class="pre">Sequence ${idx+1} of ${n}</p><p class="q">${title}</p>
+<p class="hint" style="margin-top:-8px">Tap the steps in order, first to last. Tap a filled slot to undo from there.</p>
+<div class="seq">${steps.map((_,k)=>`<button class="slot ${picked[k]?'fill':''}" data-s="${k}"><span class="num" style="width:32px;height:32px;font-size:14px">${k+1}</span>${picked[k]||'<span class="muted">Empty</span>'}</button>`).join('')}</div>
+<div class="chips" style="margin-top:14px">${pool.filter(s=>!picked.includes(s)).map(s=>`<button class="chipb" data-p="${esc(s)}">${s}</button>`).join('')}</div>
+<div id="fb"></div></div>`+foot(base);
+$('#quit').onclick=renderMap;
+app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{picked.push(b.dataset.p);draw();if(picked.length===steps.length)check()});
+app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const k=+b.dataset.s;if(picked[k]){picked=picked.slice(0,k);draw()}});
+};
+const check=()=>{
+tries++;const ok=picked.every((s,k)=>s===steps[k]);
+if(ok){const g=tries===1?pts:tries===2?Math.round(pts*.6):Math.round(pts*.25);
+$('#fb').innerHTML=`<div class="fb ok pop"><b>Correct! +${g} XP</b>${why}</div><div class="row" style="justify-content:flex-end"><button class="btn" id="nx">Continue</button></div>`;
+$('#lx').textContent=base+g;$('#nx').onclick=()=>done(g);$('#nx').focus();
+}else{$('#fb').innerHTML=`<div class="fb no pop"><b>Not quite.</b>Check the order and try again. Fewer tries earn more XP.</div><div class="row" style="justify-content:flex-end"><button class="btn" id="rt">Try again</button></div>`;$('#rt').onclick=()=>{picked=[];draw()};$('#rt').focus()}
+};
+draw();
+};
+
+/* Pick-the-right-ones part */
+const pick=(pts,title,hint,OK,NO,summary)=>(l,base,done)=>{
+const all=shuffle(OK.concat(NO));const sel=new Set();
+app.innerHTML=head(l,1,0,[],'Choose wisely')+`<div class="card pop"><p class="q">${title}</p>
+<p class="hint" style="margin-top:-8px">${hint}</p>
+<div class="chips" id="pk">${all.map((x,k)=>`<button class="chipb" aria-pressed="false" data-k="${k}">${x}</button>`).join('')}</div>
+<div class="row" style="justify-content:flex-end"><button class="btn" id="chk">Check my list</button></div><div id="fb"></div></div>`+foot(base);
+$('#quit').onclick=renderMap;
+app.querySelectorAll('#pk .chipb').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;if(sel.has(k))sel.delete(k);else sel.add(k);b.setAttribute('aria-pressed',String(sel.has(k)))});
+$('#chk').onclick=()=>{
+let good=0,bad=0;
+app.querySelectorAll('#pk .chipb').forEach(b=>{const x=all[+b.dataset.k],isOk=OK.includes(x),on=sel.has(+b.dataset.k);b.disabled=true;b.removeAttribute('aria-pressed');
+if(on&&isOk){good++;b.classList.add('right');b.textContent='✓ '+x}else if(on){bad++;b.classList.add('wrong');b.textContent='✗ '+x}else if(isOk){b.classList.add('missed');b.textContent=x+' (missed)'}});
+const g=Math.max(0,Math.min(pts,(good-bad)*10));
+$('#chk').remove();
+$('#fb').innerHTML=`<div class="fb ${g>=50?'ok':'no'} pop"><b>${good} of ${OK.length} picked${bad?', '+bad+' to avoid':''}. +${g} XP</b>${summary}</div><div class="row" style="justify-content:flex-end"><button class="btn" id="nx">Continue</button></div>`;
+$('#lx').textContent=base+g;$('#nx').onclick=()=>done(g);$('#nx').focus();
+};
+};
+
+function startLevel(id){
+showHero(false);window.scrollTo(0,0);
+const l=LEVELS[id-1];
+const P={
+1:[mcq(L1)],
+2:[mcq(L2)],
+3:[pick(70,'Choose the factors that really matter','Select every factor worth checking when choosing a college, and nothing else. 10 XP for each good pick, minus 10 for each one to avoid.',Q_OK,Q_NO,'Judge a college on recognition, teaching, outcomes, curriculum, cost, safety and facilities, not on friends, ads or fame.'),mcq(L3)],
+4:[mcq(L4)],
+5:PATHS.map((p,i)=>order(p.t+': put the steps in order.',p.s,40,p.why,i,PATHS.length)).concat([mcq(L5)]),
+6:[pick(70,'Pack your admission file','Select every document you are likely to need at admission, and nothing else. 10 XP for each good pick, minus 10 for each one to avoid.',D_OK,D_NO,'Keep marksheets, scorecard, TC, migration and category certificates (if they apply), ID and photos together, with copies and scans.'),mcq(L6)],
+7:[mcq(L7)],
+8:[mcq(L8,{tf:true,label:'True or false'})]
+}[id];
+if(id===8)runParts(l,P,xp=>cardForm(l,xp));else runParts(l,P);
+}
+
+function finish(l,xp){
+S.xp[l.id]=Math.max(S.xp[l.id]||0,Math.min(xp,l.max));S.done[l.id]=true;save();updXP();
+const won=earned(l),best=S.xp[l.id];
+app.innerHTML=`<div class="play"><div class="card pop" style="text-align:center">
+${badgeSvg(l,won,80)}
+<h2 style="font-size:28px;margin-top:8px">${won?'Badge unlocked: '+l.name:'Level complete'}</h2>
+<p class="big" style="margin:12px 0 4px">${xp}<span style="font-size:22px"> / ${l.max} XP</span></p>
+<p class="muted">${won?'Great work on '+l.topic.toLowerCase()+'.':'You need '+Math.ceil(l.max*.6)+' XP for the badge. Replay the level to try again.'}${best>xp?' Your best score of '+best+' XP is kept.':''}</p>
+<div class="row" style="justify-content:center"><button class="ghost" id="again">Replay level</button>${l.id<8?'<button class="btn" id="nextL">Next level</button>':'<button class="btn" id="fin">See your results</button>'}</div>
+<div class="row" style="justify-content:center;margin-top:6px"><button class="linkbtn" id="map">Back to map</button></div></div></div>`;
+$('#again').onclick=()=>startLevel(l.id);$('#map').onclick=renderMap;
+const n=$('#nextL');if(n)n.onclick=()=>startLevel(l.id+1);
+const f=$('#fin');if(f)f.onclick=renderFinal;
+}
+
+function badgeSvg(l,on,size){
+return `<svg width="${size}" height="${size}" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34" fill="${on?l.color:'#9AA6B0'}"/><circle cx="40" cy="40" r="27" fill="none" stroke="#FBF8F2" stroke-width="2" opacity=".6"/><path d="M40 8 L44 16 H36Z M40 72 L36 64 H44Z" fill="#F2A541"/><text x="40" y="49" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-size="24" font-weight="800" fill="#FBF8F2">${l.id}</text></svg>`;
+}
+
+const CARD_P='Project 3 learning card';
+const TAKE_PH='For example: a safety college must be one I would be happy to join';
+const LEARN=['College planning starts well before Grade 12', 'Different kinds of institutions and who regulates them', 'How to judge a college beyond its ads', 'Dream, target and safety colleges', 'How admissions and counselling work', 'Which documents I will need', 'How scholarships and loans help pay for college'];
+const NEXT=['Talk with my parents about what I learned', 'Explore one college’s website with a parent', 'Start a folder for my marksheets and certificates', 'Find one scholarship I might be eligible for', 'Check which entrance exams fit my interests', 'Keep my basics strong in my current subjects', 'Bring one question to the next session'];
+/* Learning card */
+function cardForm(l,tfxp){
+const c=S.card||{};
+const chips=(name,legend,hint,list,max,sel)=>`<fieldset data-f="${name}" data-max="${max}"><legend>${legend}</legend><p class="hint" style="margin:0">${hint}</p><div class="chips">${list.map(x=>`<button type="button" class="chipb" aria-pressed="${(sel||[]).includes(x)}">${x}</button>`).join('')}</div></fieldset>`;
+app.innerHTML=head(l,2,1,['ok'],'Learning card')+`<form class="card pop" id="cf"><p class="pre">Part B · 60 XP</p><p class="q">What I learned · My next 2 steps</p>
+<div class="field"><label for="cn"><b>Name</b></label><input id="cn" maxlength="30" value="${esc(c.name||S.name||'')}"></div>
+<div class="field"><label for="cg"><b>Grade</b></label><select id="cg">${[9,10,11,12].map(g=>`<option ${String(c.grade)===String(g)?'selected':''}>${g}</option>`).join('')}</select></div>
+${chips('lr','Things I learned','Choose up to 5.',LEARN,5,c.learn)}
+<div class="field"><label for="cw"><b>My biggest takeaway, in my own words</b> <span class="hint">(optional)</span></label><textarea id="cw" rows="2" maxlength="160" placeholder="${TAKE_PH}">${esc(c.own||'')}</textarea></div>
+${chips('nx3','My 2 most important next steps','Choose the 2 steps that matter most to you and that you can really do.',NEXT,2,c.next)}
+<p id="err" class="hint" style="color:var(--coral);font-weight:700"></p>
+<div class="row" style="justify-content:flex-end;margin:0"><button class="btn" type="submit">Create my card</button></div></form>`;
+app.querySelectorAll('fieldset').forEach(fs=>{const max=+fs.dataset.max;fs.querySelectorAll('.chipb').forEach(b=>b.onclick=()=>{const on=b.getAttribute('aria-pressed')==='true';if(!on&&fs.querySelectorAll('[aria-pressed=true]').length>=max)return;b.setAttribute('aria-pressed',String(!on))})});
+$('#cf').onsubmit=e=>{e.preventDefault();
+const get=n=>[...app.querySelectorAll(`[data-f=${n}] [aria-pressed=true]`)].map(b=>b.textContent);
+const card={name:$('#cn').value.trim(),grade:$('#cg').value,learn:get('lr'),own:$('#cw').value.trim(),next:get('nx3')};
+if(!card.name){$('#err').textContent='Add your name.';return}
+if(!card.learn.length){$('#err').textContent='Choose at least one thing you learned.';return}
+if(card.next.length!==2){$('#err').textContent='Choose exactly 2 next steps.';return}
+S.card=card;if(!S.name)S.name=card.name;
+S.xp[8]=Math.max(S.xp[8]||0,Math.min(l.max,tfxp+60));S.done[8]=true;save();updXP();
+showCard(l,tfxp);
+};
+}
+function cardHTML(c){return `<div class="rcard pop"><p class="eyb" style="margin:0">Career Clarity Cohort · ${CARD_P}</p><h3>${esc(c.name)}, Grade ${esc(c.grade)}</h3>
+<dl><div class="wide"><dt>What I learned</dt><dd>${c.learn.map(esc).join('<br>')}</dd></div>
+${c.own?`<div class="wide"><dt>My biggest takeaway</dt><dd>${esc(c.own)}</dd></div>`:''}
+<div class="wide"><dt>My next 2 steps</dt><dd>${c.next.map((x,i)=>(i+1)+'. '+esc(x)).join('<br>')}</dd></div></dl></div>`}
+function cardText(c){return `Career Clarity Cohort · ${CARD_P}\n${c.name}, Grade ${c.grade}\nWhat I learned:\n${c.learn.map(x=>'- '+x).join('\n')}${c.own?'\nMy biggest takeaway: '+c.own:''}\nMy next 2 steps:\n${c.next.map((x,i)=>(i+1)+'. '+x).join('\n')}`}
+function showCard(l,tfxp){
+app.innerHTML=`<div class="play">${cardHTML(S.card)}
+<div class="row"><button class="ghost" id="edit">Edit card</button><span><button class="ghost" id="cp">Copy card text</button> <button class="btn" id="fin">See your results</button></span></div>
+<p class="hint" id="cpm" role="status"></p></div>`;
+$('#edit').onclick=()=>cardForm(l,tfxp);
+$('#cp').onclick=()=>copy(cardText(S.card));
+$('#fin').onclick=renderFinal;
+}
+async function copy(t){try{await navigator.clipboard.writeText(t);$('#cpm').textContent='Copied. Paste it into a message to share with your family or teacher.'}catch(e){$('#cpm').textContent='Copy was blocked here. Select the card text and copy it manually.'}}
+
+function renderFinal(){
+showHero(false);window.scrollTo(0,0);
+const t=total(),pct=t/MAXXP,won=LEVELS.filter(earned).length;
+const rank=pct>=.85?['College Strategist','You understand college planning and are ready for Project 4: Finding Your Fit.']:pct>=.6?['College Planner','A solid start. Replay any level without a badge to sharpen it.']:['College Starter','Good start. Talk through the levels with your family, then replay them.'];
+app.innerHTML=`<div class="play"><div class="card pop" style="text-align:center"><span class="tagline">Project 3 results${S.name?' for '+esc(S.name):''}</span>
+<p class="big" style="margin:10px 0 0">${t}<span style="font-size:22px"> / ${MAXXP} XP</span></p>
+<h2 style="font-size:28px;margin-top:8px">Rank: ${rank[0]}</h2><p class="muted">${rank[1]}</p></div>
+<h3 style="font-size:20px;margin-top:24px">Badges: ${won} of 8</h3>
+<div class="badges">${LEVELS.map(l=>`<div class="badge ${earned(l)?'':'off'}">${badgeSvg(l,earned(l),52)}${l.name}<br><span class="muted" style="font-weight:600">${earned(l)?'Won':'Not yet'} · ${S.xp[l.id]||0}/${l.max}</span></div>`).join('')}</div>
+${S.card?cardHTML(S.card)+'<div class="row"><span></span><button class="ghost" id="cp">Copy card text</button></div><p class="hint" id="cpm" role="status"></p>':''}
+<div class="card" style="margin-top:18px"><h3 style="font-size:20px;margin-bottom:6px">Talk about it as a family</h3><p style="margin:0">What surprised you most about college planning? Which of your two next steps will you start this week, and how can your family help? Bring your learning card to the Project 4 session.</p></div>
+<div class="row" style="justify-content:center"><button class="btn" id="map">Back to the quest map</button></div></div>`;
+$('#map').onclick=renderMap;const c=$('#cp');if(c)c.onclick=()=>copy(cardText(S.card));
+}
+
+$('#startForm').onsubmit=e=>{e.preventDefault();const n=$('#nameIn').value.trim();if(n){S.name=n;save()}const nx=LEVELS.find(l=>!S.done[l.id]);startLevel(nx?nx.id:1)};
+$('#home').onclick=renderMap;
+$('#nameIn').value=S.name||'';
+if(Object.keys(S.done).length)$('#startBtn').textContent='Continue the quest';
+renderMap();
+}
+</script>
+</body>
+</html>
