@@ -83,25 +83,17 @@ Career Quest · Exploration</button>
 </section>
 
 <style>
-.ebook{padding-block:28px}
-.ebook[hidden]{display:none}
-.ebhead{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-.ebhead h2{font-size:28px}
-.ebhead a{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:12px;font-weight:700;text-decoration:none}
-.ebook iframe{display:block;width:100%;height:min(80vh,720px);border:2px solid var(--line);border-radius:18px;background:#fff}
-@media(max-width:560px){.ebook iframe{height:min(70vh,560px)}}
-</style>
-<section class="ebook wrap" id="ebookSec" aria-labelledby="ebTitle">
-<div class="ebhead"><div><span class="tagline">Start here</span><h2 id="ebTitle">Read the Project 2 eBook</h2><p class="muted" style="margin:4px 0 0">Turn the pages below, then play the eight levels.</p></div>
-<a class="btn" href="https://simplebooklet.com/project2explore1" target="_blank" rel="noopener">Open full screen</a></div>
-<iframe src="https://simplebooklet.com/project2explore1" title="Project 2 eBook: Explore Careers of Today and Tomorrow" loading="lazy" allow="fullscreen; autoplay" allowfullscreen></iframe>
-</section>
-
-<style>
-main{padding-block:28px 56px}
+main.wrap{padding-block:28px 56px}
 .map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 @media(max-width:900px){.map{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.map{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:1101px){.map{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.lvx{border-color:var(--sun)}
+a.lv{text-decoration:none}
+a.lv:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.lv img.cv{height:60px;width:auto;border-radius:5px;box-shadow:0 3px 8px rgba(0,0,0,.25)}
+.lvlinks{display:flex;gap:12px;flex-wrap:wrap;margin-top:auto;padding-top:6px;font-weight:700;font-size:14px}
+.lvlinks a{color:var(--ink);text-underline-offset:3px}
 .lv{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:6px;text-align:left;color:var(--ink);font-weight:400}
 .lv:not(:disabled):hover{border-color:var(--sun)}
 .lv:disabled{opacity:.55;cursor:not-allowed}
@@ -313,7 +305,7 @@ const total=()=>Object.values(S.xp).reduce((a,b)=>a+b,0);
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const earned=l=>(S.xp[l.id]||0)>=Math.ceil(l.max*0.6);
 const unlocked=id=>S.all||id===1||S.done[id-1];
-const showHero=on=>{$('#heroSec').hidden=!on;$('#ebookSec').hidden=!on};
+const showHero=on=>{$('#heroSec').hidden=!on};
 $('#xpBar').setAttribute('aria-valuemax',MAXXP);
 
 function updXP(){const t=total();$('#xpText').textContent=t+' / '+MAXXP+' XP';$('#xpFill').style.width=Math.min(100,t/MAXXP*100)+'%';$('#xpBar').setAttribute('aria-valuenow',t);drawStops()}
@@ -328,12 +320,17 @@ const allDone=LEVELS.every(l=>S.done[l.id]);
 const p1note='';
 app.innerHTML=`<div class="maphead"><div><h2>${S.name?'Your quest, '+esc(S.name):'The quest map'}</h2><p class="muted" style="margin:4px 0 0">Eight trails through career exploration. Earn 60% of a level’s XP to win its badge.</p>${p1note}</div>
 ${allDone?'<button class="btn" id="finBtn">See your results</button>':''}</div>
-<div class="map">${LEVELS.map(l=>{const u=unlocked(l.id),d=S.done[l.id];return `<button class="lv" data-l="${l.id}" ${u?'':'disabled'}>
+<div class="map"><a class="lv lvx" href="https://simplebooklet.com/project2explore1" target="_blank" rel="noopener">
+<span class="top"><img class="cv" src="ebook-cover.jpg" alt="" width="42" height="60"><span class="stat">Start here</span></span>
+<span class="tagline">Project 2 eBook</span><h3>Start with the eBook</h3><p>Explore Careers of Today &amp; Tomorrow. Your head start for Level 1.</p></a>${LEVELS.map(l=>{const u=unlocked(l.id),d=S.done[l.id];return `<button class="lv" data-l="${l.id}" ${u?'':'disabled'}>
 <span class="top"><span class="num" style="background:${l.color}">${l.id}</span><span class="stat ${d?'done':''}">${d?(earned(l)?'Badge · ':'Done · ')+(S.xp[l.id]||0)+'/'+l.max:u?l.max+' XP':'Locked'}</span></span>
-<span class="tagline">${l.topic}</span><h3>${l.title}</h3><p>${l.desc}</p></button>`}).join('')}</div>
+<span class="tagline">${l.topic}</span><h3>${l.title}</h3><p>${l.desc}</p></button>`}).join('')}<div class="lv lvx">
+<span class="top"><span class="num" style="background:#25D366">💬</span><span class="stat">Anytime</span></span>
+<span class="tagline">Need guidance?</span><h3>Talk to a mentor</h3><p>Get help on WhatsApp, or join our community.</p>
+<span class="lvlinks"><a href="https://wa.me/919972140555">WhatsApp a mentor</a><a href="https://nas.com/termsupernotes/">Join the community</a></span></div></div>
 <div class="row"><button class="linkbtn" id="allBtn">${S.all?'Facilitator mode on: all levels unlocked':'Facilitator mode: unlock all levels'}</button><button class="linkbtn" id="resetBtn">Reset progress</button></div>
 <div id="confirmBox"></div>`;
-app.querySelectorAll('.lv').forEach(b=>b.onclick=()=>startLevel(+b.dataset.l));
+app.querySelectorAll('.lv[data-l]').forEach(b=>b.onclick=()=>startLevel(+b.dataset.l));
 $('#allBtn').onclick=()=>{S.all=!S.all;save();renderMap()};
 $('#resetBtn').onclick=()=>{$('#confirmBox').innerHTML=`<div class="card" style="margin-top:12px"><p style="margin:0 0 10px">Clear all XP, badges, your interest clusters and learning card on this device?</p><div class="row" style="justify-content:flex-start;margin:0"><button class="btn" id="yesR">Yes, reset</button><button class="ghost" id="noR">Cancel</button></div></div>`;$('#yesR').onclick=()=>{S={name:S.name,xp:{},done:{},card:null,clus:'',all:false};save();updXP();renderMap()};$('#noR').onclick=()=>{$('#confirmBox').innerHTML=''}};
 const f=$('#finBtn');if(f)f.onclick=renderFinal;
