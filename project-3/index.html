@@ -83,10 +83,17 @@ Career Quest · College</button>
 </section>
 
 <style>
-main{padding-block:28px 56px}
+main.wrap{padding-block:28px 56px}
 .map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 @media(max-width:900px){.map{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.map{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:1101px){.map{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.lvx{border-color:var(--sun)}
+a.lv{text-decoration:none}
+a.lv:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.lv img.cv{height:60px;width:auto;border-radius:5px;box-shadow:0 3px 8px rgba(0,0,0,.25)}
+.lvlinks{display:flex;gap:12px;flex-wrap:wrap;margin-top:auto;padding-top:6px;font-weight:700;font-size:14px}
+.lvlinks a{color:var(--ink);text-underline-offset:3px}
 .lv{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:6px;text-align:left;color:var(--ink);font-weight:400}
 .lv:not(:disabled):hover{border-color:var(--sun)}
 .lv:disabled{opacity:.55;cursor:not-allowed}
@@ -192,11 +199,11 @@ const L2=[
 {q:'Most central universities admit undergraduates through…',opts:['CUET-UG','JEE Advanced','CLAT'],a:0,why:'CUET-UG is the common entrance test for central universities and many others.'},
 {q:'What does an autonomous college do differently from a regular affiliated college?',opts:['It sets its own syllabus and exams, while the degree comes from its parent university','It awards foreign degrees','It needs no recognition'],a:0,why:'Autonomy gives freedom over curriculum and exams; the degree is still awarded by the university.'}
 ];
-const Q_OK=['Recognition and accreditation (approvals, NAAC grade)','Faculty quality','Placement and higher-study record','Course curriculum and specialisations','Total cost, including hostel','Location and safety','Labs, libraries and facilities'];
+const Q_OK=['Recognition and accreditation (approvals, NAAC, NBA)','Faculty quality','Placement and higher-study record','Course curriculum and specialisations','Total cost, including hostel','Location and safety','Labs, libraries and facilities'];
 const Q_NO=['My best friend is going there','It has the most Instagram ads','The canteen menu','A celebrity once studied there'];
 const L3=[
 {q:'NIRF, published by the Ministry of Education, is…',opts:['India’s official national ranking of higher-education institutions','An entrance exam','A scholarship'],a:0,why:'The National Institutional Ranking Framework ranks institutions by category each year.'},
-{q:'NAAC accreditation grades range from…',opts:['A++ at the top to C','1 to 10','Gold to bronze'],a:0,why:'NAAC grades run from A++ down to C; higher grades signal stronger quality.'},
+{q:'What does NAAC accreditation tell you about?',opts:['The quality of the whole institution','Only one course','The college’s entrance exam'],a:0,why:'NAAC looks at the whole institution, while NBA accredits individual programs. NAAC is moving from letter grades (A++ to C) to “accredited” or “not accredited”, so you may still see older grades.'},
 {q:'Before paying any fee, what is the most important check?',opts:['That the college and course are recognised by the right regulator','That the brochure is glossy','That the college is close to a mall'],a:0,why:'UGC even publishes a list of fake universities. A degree from an unrecognised institution may not be valid.'}
 ];
 const L4=[
@@ -233,7 +240,7 @@ const L7=[
 {q:'Which government portal helps students compare and apply for education loans?',opts:['Vidya Lakshmi','DigiLocker','NIRF'],a:0,why:'The Vidya Lakshmi portal lists education loans from many banks.'},
 {q:'What is the difference between merit-based and need-based scholarships?',opts:['Merit-based rewards performance; need-based supports families with lower income','They are exactly the same','Need-based is only for sports'],a:0,why:'Many students qualify for one or both. Check every eligibility rule.'},
 {q:'Many IITs and NITs offer what for students from lower-income families?',opts:['Tuition fee waivers','Free cars','Guaranteed jobs'],a:0,why:'Fee waivers can reduce tuition sharply. Check current income limits on official sites.'},
-{q:'In India, interest paid on an education loan can be claimed as a tax deduction under…',opts:['Section 80E of the Income Tax Act','Section 377','No law at all'],a:0,why:'Section 80E allows a deduction on education loan interest for a set number of years.'},
+{q:'In India, interest paid on an education loan can be claimed as a tax deduction under…',opts:['Section 129 of the Income-tax Act, 2025 (earlier Section 80E)','Section 377','No law at all'],a:0,why:'Section 129, which was Section 80E in the old Act, allows a deduction on education loan interest for a set number of years. Check the current rules before you claim.'},
 {q:'When comparing a college abroad, what should families also look at?',opts:['Living costs, currency changes and available scholarships or aid','Only the ranking','Only the weather'],a:0,why:'The real cost abroad depends on living costs, exchange rates and aid.'}
 ];
 const L8=[
@@ -301,12 +308,17 @@ const allDone=LEVELS.every(l=>S.done[l.id]);
 const p1note='';
 app.innerHTML=`<div class="maphead"><div><h2>${S.name?'Your quest, '+esc(S.name):'The quest map'}</h2><p class="muted" style="margin:4px 0 0">Eight steps through college planning. Earn 60% of a level’s XP to win its badge.</p>${p1note}</div>
 ${allDone?'<button class="btn" id="finBtn">See your results</button>':''}</div>
-<div class="map">${LEVELS.map(l=>{const u=unlocked(l.id),d=S.done[l.id];return `<button class="lv" data-l="${l.id}" ${u?'':'disabled'}>
+<div class="map"><a class="lv lvx" href="https://simplebooklet.com/essentialsofcollegeplanning" target="_blank" rel="noopener">
+<span class="top"><img class="cv" src="ebook-cover.jpg" alt="" width="42" height="60"><span class="stat">Start here</span></span>
+<span class="tagline">Project 3 eBook</span><h3>Start with the eBook</h3><p>Essentials of College Planning: find the college that fits you. Your head start for Level 1.</p></a>${LEVELS.map(l=>{const u=unlocked(l.id),d=S.done[l.id];return `<button class="lv" data-l="${l.id}" ${u?'':'disabled'}>
 <span class="top"><span class="num" style="background:${l.color}">${l.id}</span><span class="stat ${d?'done':''}">${d?(earned(l)?'Badge · ':'Done · ')+(S.xp[l.id]||0)+'/'+l.max:u?l.max+' XP':'Locked'}</span></span>
-<span class="tagline">${l.topic}</span><h3>${l.title}</h3><p>${l.desc}</p></button>`}).join('')}</div>
+<span class="tagline">${l.topic}</span><h3>${l.title}</h3><p>${l.desc}</p></button>`}).join('')}<div class="lv lvx">
+<span class="top"><span class="num" style="background:#25D366">💬</span><span class="stat">Anytime</span></span>
+<span class="tagline">Need guidance?</span><h3>Talk to a mentor</h3><p>Get help on WhatsApp, or join our community.</p>
+<span class="lvlinks"><a href="https://wa.me/919972140555">WhatsApp a mentor</a><a href="https://nas.com/termsupernotes/">Join the community</a></span></div></div>
 <div class="row"><button class="linkbtn" id="allBtn">${S.all?'Facilitator mode on: all levels unlocked':'Facilitator mode: unlock all levels'}</button><button class="linkbtn" id="resetBtn">Reset progress</button></div>
 <div id="confirmBox"></div>`;
-app.querySelectorAll('.lv').forEach(b=>b.onclick=()=>startLevel(+b.dataset.l));
+app.querySelectorAll('.lv[data-l]').forEach(b=>b.onclick=()=>startLevel(+b.dataset.l));
 $('#allBtn').onclick=()=>{S.all=!S.all;save();renderMap()};
 $('#resetBtn').onclick=()=>{$('#confirmBox').innerHTML=`<div class="card" style="margin-top:12px"><p style="margin:0 0 10px">Clear all XP, badges and your learning card on this device?</p><div class="row" style="justify-content:flex-start;margin:0"><button class="btn" id="yesR">Yes, reset</button><button class="ghost" id="noR">Cancel</button></div></div>`;$('#yesR').onclick=()=>{S={name:S.name,xp:{},done:{},card:null,all:false};save();updXP();renderMap()};$('#noR').onclick=()=>{$('#confirmBox').innerHTML=''}};
 const f=$('#finBtn');if(f)f.onclick=renderFinal;
