@@ -83,6 +83,21 @@ Career Quest · Exploration</button>
 </section>
 
 <style>
+.ebook{padding-block:28px}
+.ebook[hidden]{display:none}
+.ebhead{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.ebhead h2{font-size:28px}
+.ebhead a{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:12px;font-weight:700;text-decoration:none}
+.ebook iframe{display:block;width:100%;height:min(80vh,720px);border:2px solid var(--line);border-radius:18px;background:#fff}
+@media(max-width:560px){.ebook iframe{height:min(70vh,560px)}}
+</style>
+<section class="ebook wrap" id="ebookSec" aria-labelledby="ebTitle">
+<div class="ebhead"><div><span class="tagline">Start here</span><h2 id="ebTitle">Read the Project 2 eBook</h2><p class="muted" style="margin:4px 0 0">Turn the pages below, then play the eight levels.</p></div>
+<a class="btn" href="https://simplebooklet.com/project2explore1" target="_blank" rel="noopener">Open full screen</a></div>
+<iframe src="https://simplebooklet.com/project2explore1" title="Project 2 eBook: Explore Careers of Today and Tomorrow" loading="lazy" allow="fullscreen; autoplay" allowfullscreen></iframe>
+</section>
+
+<style>
 main{padding-block:28px 56px}
 .map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 @media(max-width:900px){.map{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -298,7 +313,7 @@ const total=()=>Object.values(S.xp).reduce((a,b)=>a+b,0);
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const earned=l=>(S.xp[l.id]||0)>=Math.ceil(l.max*0.6);
 const unlocked=id=>S.all||id===1||S.done[id-1];
-const showHero=on=>{$('#heroSec').hidden=!on};
+const showHero=on=>{$('#heroSec').hidden=!on;$('#ebookSec').hidden=!on};
 $('#xpBar').setAttribute('aria-valuemax',MAXXP);
 
 function updXP(){const t=total();$('#xpText').textContent=t+' / '+MAXXP+' XP';$('#xpFill').style.width=Math.min(100,t/MAXXP*100)+'%';$('#xpBar').setAttribute('aria-valuenow',t);drawStops()}
